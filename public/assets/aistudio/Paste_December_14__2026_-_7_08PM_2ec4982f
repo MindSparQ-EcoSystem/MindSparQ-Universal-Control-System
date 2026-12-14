@@ -1,0 +1,1634 @@
+# MindSparQ Universal Control Center
+### All-in-One PC Manager, Mobile Manager, App Launcher & System Optimizer
+**Cross-Platform Implementation Plan | Google AI Studio | Windows + Linux + macOS + Android**
+
+तपाईंले बनाउन खोज्नुभएको एप सामान्य PC Cleaner होइन। यो एउटा **Universal System Control Center** हुनुपर्छ, जहाँ एउटा सानो Floating Action Button (FAB) बाट कम्प्युटर तथा मोबाइलका दैनिक आवश्यकताका अधिकांश काम नियन्त्रण गर्न सकियोस्।
+
+मेरो सुझावमा यसलाई छुट्टै Cleaner मात्र नबनाएर एउटा यस्तो Integrated Application बनाऔँ:
+
+> **One Floating Button. Complete Device Control. One Unified Experience.**
+
+यसको मुख्य उद्देश्य:
+- एउटा सानो Floating Button बाट सबै मुख्य सुविधामा पहुँच।
+- Windows, Linux, macOS र Android का लागि एउटै unified interface।
+- System cleaning, optimization, application management र security monitoring।
+- RAM, CPU, Disk, Battery र Background Processes को real-time monitoring।
+- Application install, update, uninstall र storage management।
+- Screenshot, Screen Recording र दैनिक प्रयोगका Quick Tools।
+- AI-powered recommendations र intelligent system optimization।
+
+एउटा महत्त्वपूर्ण प्राविधिक कुरा: सबै OS मा एउटै UI र एउटै core architecture राख्न सकिन्छ, तर operating system अनुसार वास्तविक सफाइ, background process control, permissions र application management गर्ने तरिका फरक हुन्छ। त्यसैले यसलाई **Cross-platform UI + Native OS Integration** को संरचनामा बनाउनुपर्छ।
+
+---
+
+# 1. कुन-कुन एप्लिकेसनका उत्कृष्ट Features समावेश गर्ने?
+
+हामीले एउटा एपको नक्कल गर्नु हुँदैन। विभिन्न उत्कृष्ट एप्लिकेसनका राम्रा सुविधाहरूलाई एउटै architecture मा समावेश गर्नुपर्छ।
+
+## A. Benchmark Applications
+
+यी प्रोजेक्टहरूलाई हाम्रो development reference बनाउने सुझाव दिन्छु।
+
+| Application | मुख्य विशेषता | हामीले Integration गर्ने |
+|---|---|---|
+| Microsoft PC Manager | PC Boost, Health Check, Storage, Toolbox | मुख्य dashboard र quick actions |
+| BleachBit | Cache, junk, temporary files, privacy cleaning | Advanced Cleaner |
+| TMOP | CPU, RAM, GPU, processes, services | Advanced System Monitor |
+| UniGetUI | Install, update, uninstall applications | Software Manager |
+| Pearcleaner | Application removal and leftover files | Deep Uninstaller |
+| SD Maid SE | App cache, duplicate files, storage analysis | Android Cleaner |
+| Czkawka | Duplicate files, similar images, large files | Storage Optimizer |
+| Nexis | Hardware, services, monitoring, cleaning | Linux/macOS integration |
+
+### Official repositories तथा project references
+
+1. Microsoft PC Manager — [Official Website](https://pcmanager.microsoft.com/?utm_source=chatgpt.com)
+2. BleachBit — [GitHub Repository](https://github.com/bleachbit/bleachbit?utm_source=chatgpt.com)
+3. TMOP — [GitHub Repository](https://github.com/tekikaito/tmop?utm_source=chatgpt.com)
+4. UniGetUI — [GitHub Repository](https://github.com/Devolutions/UniGetUI?utm_source=chatgpt.com)
+5. Pearcleaner — [GitHub Repository](https://github.com/mtcto/pearcleaner?utm_source=chatgpt.com)
+6. SD Maid SE — [GitHub Repository](https://github.com/d4rken-org/sdmaid-se?utm_source=chatgpt.com)
+7. Czkawka — [GitHub Repository](https://github.com/qarmin/czkawka?utm_source=chatgpt.com)
+8. Nexis — [Official Project](https://s4solutionsllc.github.io/Nexis/?utm_source=chatgpt.com)
+
+**विशेष रूपमा अध्ययन गर्नुपर्ने:** TMOP र Cross Cleaner। TMOP को Windows/Linux/macOS मा एउटै System Monitoring approach छ। Cross Cleaner ले Windows, Linux, macOS र Android लाई एउटै cleaning-engine concept मा जोडेको छ। [GitHub](https://github.com/tekikaito/tmop?utm_source=chatgpt.com)
+
+---
+
+# 2. Floating Action Button (FAB) — मुख्य Design
+
+यो हाम्रो एपको सबैभन्दा महत्त्वपूर्ण विशेषता हुनेछ।
+
+तपाईंले भनेजस्तै स्क्रिनको कुनामा एउटा सानो floating button रहन्छ।
+
+### 2.1 Floating Button Design
+
+प्रस्तावित Design:
+
+- Size: 48–54 px.
+- Shape: Circular / Rounded Square.
+- Icon: MindSparQ Universal Control icon.
+- Default position: Bottom-right.
+- Draggable: Yes.
+- Always on top: Optional.
+- Opacity: Adjustable.
+- Dark/Light theme.
+- Auto-hide: Optional.
+- Startup launch: Optional.
+- Multi-monitor support.
+- Keyboard shortcut: Customizable.
+
+### 2.2 Interaction and Animation
+
+यसमा निम्न Interaction चाहिन्छ:
+
+| User Action | Expected Behaviour |
+|---|---|
+| Hover | सानो preview खुल्ने |
+| Single Click | Compact menu खुल्ने |
+| Double Click | Full dashboard खुल्ने |
+| Right Click | Settings / Exit / Position |
+| Drag | Button को स्थान परिवर्तन |
+| Escape | Menu बन्द हुने |
+| Outside Click | Menu बन्द हुने |
+| Keyboard Shortcut | FAB खोल्ने |
+
+### 2.3 Popup Menu Layout
+
+यसलाई सामान्य dropdown भन्दा अलि advanced बनाऔँ।
+
+```text
+          ┌──────────────────────────────┐
+          │  MINDSparQ CONTROL CENTER    │
+          │  ● System Healthy            │
+          ├──────────────────────────────┤
+          │ CPU       RAM       STORAGE  │
+          │  12%      48%        67%     │
+          ├──────────────────────────────┤
+          │                              │
+          │  ⚡ PC BOOST                 │
+          │  🧹 CLEAN JUNK               │
+          │  📦 APP MANAGER              │
+          │  📊 SYSTEM MONITOR           │
+          │  💾 STORAGE ANALYZER         │
+          │  🔋 BATTERY MANAGER          │
+          │  🔒 SECURITY CENTER          │
+          │  🛠 TOOLBOX                  │
+          │  🤖 AI ASSISTANT             │
+          │                              │
+          ├──────────────────────────────┤
+          │  Open Full Dashboard    ⚙    │
+          └──────────────────────────────┘
+```
+
+### 2.4 Animation Specification
+
+Professional animation का लागि:
+
+- FAB → Popup: Scale + Fade + Slide.
+- Menu items: Sequential stagger animation.
+- Hover: Smooth background transition.
+- CPU/RAM: Animated progress indicators.
+- Action complete: Success animation.
+- Cleaning: Live progress indicator.
+- Closing: Reverse scale + fade.
+- Reduced Motion: Accessibility setting.
+
+**महत्त्वपूर्ण:** Menu ले प्रयोगकर्ताको काममा बाधा पुर्‍याउनु हुँदैन। त्यसैले hover गर्दा छोटो preview मात्र देखाउने र click गर्दा पूरा menu खोल्ने बनाऔँ। FAB लाई disable, hide र position change गर्न सकिने हुनुपर्छ।
+
+---
+
+# 3. Complete Feature Architecture
+
+अब यसलाई 15 वटा मुख्य modules मा विभाजन गरौँ।
+
+## MODULE 01 — Smart PC Boost
+
+Microsoft PC Manager को PC Boost अवधारणाभन्दा अझ पारदर्शी र advanced बनाउने।
+
+Features:
+
+1. One-click Quick Boost.
+2. RAM Usage Analysis.
+3. Temporary Memory Analysis.
+4. Background Process Analysis.
+5. High CPU Usage Detection.
+6. High RAM Usage Detection.
+7. Startup App Optimization.
+8. Unnecessary Temporary Files Analysis.
+9. Browser Cache Analysis.
+10. Memory Pressure Detection.
+11. System Health Report.
+12. Before/After Performance Report.
+
+उदाहरण:
+
+```text
+SYSTEM BOOST
+
+RAM Usage:       8.2 GB / 12 GB
+CPU Usage:       34%
+Background Apps: 28
+Startup Apps:    12
+
+Recommendations:
+
+✓ Disable 2 unnecessary startup apps
+✓ Review 3 high-memory applications
+✓ Clean 1.4 GB temporary files
+✓ Review 2 applications using high CPU
+
+[ Analyze ] [ Optimize Selected ]
+```
+
+यहाँ एउटा महत्त्वपूर्ण नियम राख्नुपर्छ: RAM खाली गर्न भन्दै आवश्यक system process मार्ने होइन। प्रयोगकर्ताले नचाहेको background app वा startup item लाई पहिचान गरेर सुरक्षित विकल्प दिनुपर्छ।
+
+## MODULE 02 — Advanced System Cleaner
+
+यो एपको प्रमुख cleaning engine हुनेछ।
+
+### A. Junk Cleaner
+
+- Temporary files.
+- Application cache.
+- Browser cache.
+- Browser temporary files.
+- Thumbnail cache.
+- Old log files.
+- Crash reports.
+- Recycle Bin / Trash.
+- Unused installer files.
+- Leftover application files.
+- Safe package cache cleaning.
+- Old update leftovers.
+
+### B. Privacy Cleaner
+
+- Browsing history.
+- Cookies.
+- Download history.
+- Temporary internet files.
+- Recent document history.
+- Clipboard history (जहाँ OS ले अनुमति दिन्छ)।
+- Application usage traces.
+
+### C. Developer Cleaner
+
+यो विशेष रूपमा उपयोगी हुन्छ, किनभने development environment ले धेरै storage लिन्छ।
+
+- Gradle cache analyzer.
+- Android SDK cache analyzer.
+- Flutter build cache.
+- Dart Pub cache analyzer.
+- npm cache.
+- pnpm cache.
+- Yarn cache.
+- Node modules analyzer.
+- Python pip cache.
+- Virtual environment analyzer.
+- Cargo build cache.
+- Rust target folders.
+- Docker unused images/containers.
+- IDE cache analyzer.
+
+उदाहरणका लागि:
+
+```text
+DEVELOPER STORAGE
+
+Gradle Cache           2.4 GB
+Android Build Files    1.8 GB
+Flutter Build Cache    850 MB
+npm Cache              1.2 GB
+Python Cache           420 MB
+Rust Target            1.6 GB
+
+Potentially Reclaimable: 5.8 GB
+
+[ Analyze ] [ Review ] [ Clean Selected ]
+```
+
+यहाँ Gradle वा npm को सम्पूर्ण cache मेटाउने होइन। कुन cache हटाउँदा के असर पर्छ, पुनः download वा rebuild गर्नुपर्ने हुन्छ कि हुँदैन भन्ने जानकारी पनि देखाउनुपर्छ।
+
+## MODULE 03 — Advanced Application Manager
+
+यो अत्यन्तै शक्तिशाली module हुनुपर्छ।
+
+### Features
+
+| Feature | Description |
+|---|---|
+| Installed Apps | सबै installed applications |
+| App Search | नामअनुसार खोज्ने |
+| App Details | Version, Publisher, Size |
+| Install | नयाँ application install |
+| Update | Available updates |
+| Uninstall | Application हटाउने |
+| Batch Uninstall | धेरै application हटाउने |
+| Deep Uninstall | Leftover files खोज्ने |
+| App Repair | Supported applications repair |
+| App Permissions | उपलब्ध permission details |
+| App Location | Installation directory |
+| Startup Control | Startup मा चल्ने apps |
+| App Backup | Supported application configuration backup |
+| Version History | उपलब्ध version जानकारी |
+| Package Sources | Winget, APT, DNF, Homebrew आदि |
+
+### Platform Integration
+
+| Platform | Integration |
+|---|---|
+| Windows | Winget, Windows Package Manager |
+| Linux | APT, DNF, Pacman, Flatpak, Snap |
+| macOS | Homebrew, native application removal |
+| Android | PackageManager, ADB, Shizuku |
+
+एउटै UI बाट यी सबै व्यवस्थापन गर्ने हो। तर package manager अनुसार उपलब्ध सुविधाहरू फरक हुन सक्छन्।
+
+विशेष गरी Uninstall गर्दा application सँग सम्बन्धित personal documents वा user data स्वतः delete गर्नु हुँदैन। हटाउनुअघि सूची देखाएर अनुमति लिनुपर्छ।
+
+## MODULE 04 — Background Process & Startup Manager
+
+तपाईंले भनेको RAM धेरै खाने एपहरू पहिचान गर्ने काम यही module ले गर्छ।
+
+Features:
+
+- Live process list.
+- Process name.
+- CPU consumption.
+- RAM consumption.
+- Disk usage.
+- Network usage.
+- Process ID.
+- Application location.
+- Running time.
+- Background/Foreground classification.
+- End task.
+- Suspend/resume (जहाँ उपलब्ध हुन्छ)।
+- Startup enable/disable.
+- Service management.
+- Resource usage history.
+- High-resource application alerts.
+
+उदाहरण:
+
+```text
+PROCESS MANAGER
+
+Application       RAM       CPU       Status
+
+Chrome            2.1 GB    12%       Running
+Antigravity       1.4 GB     8%       Running
+Android Studio    2.8 GB    15%       Running
+Ollama            3.2 GB     4%       Running
+
+[ View Details ] [ End Task ]
+```
+
+**विशेष सुविधा: Resource Saver**
+
+कुनै application ले अत्यधिक RAM प्रयोग गरिरहेको छ भने:
+
+- High usage notification.
+- Startup disable recommendation.
+- Application बन्द गर्ने सुझाव।
+- Supported process suspend गर्ने विकल्प।
+- Unused application हटाउने सुझाव।
+
+तर एउटा महत्त्वपूर्ण प्राविधिक सीमा छ: कुनै application ले 2 GB RAM प्रयोग गरिरहेको छ भने त्यसको memory लाई मनलाग्दी रूपमा 200 MB बनाउने सामान्य universal API हुँदैन। RAM कम गर्न application बन्द गर्ने, suspend गर्ने वा application भित्रकै memory-saving setting प्रयोग गर्ने उपाय मात्र उपलब्ध हुन सक्छन्।
+
+## MODULE 05 — Advanced Storage Analyzer
+
+यो Windows को Storage Sense र Disk Analyzer भन्दा अझ विस्तृत हुनुपर्छ।
+
+Features:
+
+1. Total Storage.
+2. Used Storage.
+3. Free Storage.
+4. Drive-wise analysis.
+5. Folder-wise analysis.
+6. File-wise analysis.
+7. Largest files.
+8. Duplicate files.
+9. Similar images.
+10. Old downloads.
+11. Empty folders.
+12. Temporary folders.
+13. Application storage usage.
+14. Developer storage.
+15. Recycle Bin / Trash.
+16. Storage trend history.
+17. Safe file cleanup.
+
+विशेष UI:
+
+- Treemap visualization.
+- Pie chart.
+- Storage bar.
+- Folder tree.
+- Largest files table.
+- Duplicate groups.
+
+## MODULE 06 — Software Update Center
+
+एउटै ठाउँबाट software updates व्यवस्थापन गर्ने।
+
+- Installed application updates.
+- Available updates.
+- Batch updates.
+- Selective updates.
+- Update history.
+- Failed update detection.
+- Update notifications.
+- Package manager integration.
+- Application version comparison.
+- Update scheduling.
+
+System updates र driver updates भने छुट्टै category मा राख्नुपर्छ। Driver वा OS update स्वतः install गर्ने सुविधा default मा बन्द राख्ने।
+
+## MODULE 07 — Startup & Service Manager
+
+- Startup applications.
+- Login items.
+- Background services.
+- Scheduled tasks.
+- Service status.
+- Enable / Disable.
+- Startup delay analysis.
+- Boot-time analysis.
+- Service dependency information.
+
+प्रत्येक item मा तीनवटा विकल्प:
+
+- Recommended.
+- Optional.
+- Critical.
+
+Critical services लाई गल्तीले disable हुन नदिने सुरक्षा राख्नुपर्छ।
+
+## MODULE 08 — Security & Privacy Center
+
+यो antivirus भनेर झुटो दाबी गर्ने होइन। वास्तविक OS security सुविधासँग integration गर्ने।
+
+Features:
+
+- Security status.
+- Firewall status.
+- Antivirus status.
+- Windows Defender integration.
+- Security update status.
+- Suspicious startup detection.
+- Suspicious file analysis.
+- Application permission audit.
+- Privacy settings.
+- Browser privacy cleanup.
+- Network connection monitor.
+- Installed application security overview.
+- Security recommendations.
+
+Windows मा Microsoft Defender, Linux मा उपलब्ध security tooling र macOS मा native security status integration गर्न सकिन्छ।
+
+Real-time antivirus scanning र malware quarantine चाहिने हो भने त्यसका लागि छुट्टै security engine आवश्यक पर्छ।
+
+## MODULE 09 — Battery & Power Manager
+
+- Battery health.
+- Battery capacity.
+- Charging status.
+- Battery temperature (जहाँ उपलब्ध हुन्छ)।
+- Power consumption.
+- Power mode.
+- Sleep settings.
+- Battery usage history.
+- High-energy applications.
+- Screen timeout.
+- Power-saving recommendations.
+
+## MODULE 10 — Hardware & System Information
+
+एउटै dashboard मा:
+
+- CPU model.
+- CPU cores.
+- CPU frequency.
+- RAM total/available.
+- GPU information.
+- GPU utilization.
+- Disk information.
+- Disk health (SMART support भएमा)।
+- Motherboard information.
+- BIOS/UEFI version.
+- OS version.
+- Network adapter.
+- Display resolution.
+- Temperature sensors.
+- System uptime.
+
+## MODULE 11 — Daily Quick Tools
+
+Microsoft PC Manager को Toolbox अवधारणालाई अझ ठूलो बनाउने।
+
+| Category | Quick Tools |
+|---|---|
+| Capture | Screenshot, Screen Recorder |
+| Productivity | Calculator, Notes, Clipboard |
+| File | File Search, File Converter |
+| Network | Wi-Fi Information, Speed Test |
+| Display | Color Picker, Screen Ruler |
+| System | Task Manager, Device Information |
+| Browser | Quick Browser, Website Launcher |
+| Time | Timer, Stopwatch, World Clock |
+| Media | Volume Control, Media Control |
+| Utility | QR Generator, QR Scanner |
+| Developer | Terminal, Port Monitor, JSON Viewer |
+| AI | AI Assistant, Text Summarizer |
+
+यी tools FAB भित्रको छुट्टै Quick Tools submenu मा राख्ने।
+
+## MODULE 12 — Advanced Screenshot & Screen Recorder
+
+यसमा सामान्य screenshot मात्र होइन, productivity-focused features पनि राख्ने।
+
+### Screenshot
+
+- Full Screen Capture.
+- Active Window Capture.
+- Selected Area Capture.
+- Delayed Capture.
+- Scrolling Screenshot (जहाँ सम्भव हुन्छ)।
+- Screenshot Annotation.
+- Crop.
+- Blur.
+- Arrow.
+- Text.
+- Save As.
+- Copy to Clipboard.
+
+### Screen Recorder
+
+- Full Screen Recording.
+- Selected Window Recording.
+- Selected Region Recording.
+- Microphone Audio.
+- System Audio (OS support अनुसार)।
+- Webcam Overlay.
+- Recording Timer.
+- Pause/Resume.
+- Export MP4/WebM.
+
+## MODULE 13 — File & App Intelligence
+
+- Smart File Search.
+- Duplicate File Detection.
+- Large File Detection.
+- File Type Analysis.
+- File Hash Verification.
+- Empty Folder Detection.
+- Recently Modified Files.
+- File Metadata.
+- Archive Management.
+- Batch Rename.
+- File Compression.
+- Secure Delete (स्पष्ट confirmation सहित)।
+
+## MODULE 14 — AI System Assistant
+
+यो हाम्रो प्रतिस्पर्धात्मक advantage बन्न सक्छ।
+
+उदाहरण:
+
+प्रयोगकर्ताले सोध्छ:
+
+"मेरो कम्प्युटर किन slow भइरहेको छ?"
+
+AI ले:
+
+1. CPU usage जाँच्छ।
+2. RAM usage जाँच्छ।
+3. Background processes हेर्छ।
+4. Disk space जाँच्छ।
+5. Startup apps विश्लेषण गर्छ।
+6. सम्भावित कारणहरू देखाउँछ।
+7. सुधारका उपायहरू दिन्छ।
+8. कुन action सुरक्षित छ भन्ने बताउँछ।
+
+उदाहरण:
+
+```text
+AI SYSTEM ANALYSIS
+
+Your computer is experiencing high
+memory pressure.
+
+Possible reasons:
+
+1. Android Studio: High RAM usage
+2. Ollama: Large model loaded in memory
+3. Browser: Multiple active tabs
+
+Recommendations:
+
+✓ Close unused Android Studio projects
+✓ Stop unused local AI models
+✓ Review unnecessary browser tabs
+
+Estimated improvement:
+Depends on the applications closed.
+
+[ Review Actions ]
+```
+
+AI ले आफैँ system commands चलाउने होइन। AI ले सुझाव दिन्छ, native engine ले action validate गर्छ र प्रयोगकर्ताको अनुमति पाएपछि मात्र execute गर्छ।
+
+## MODULE 15 — Notifications & Smart Recommendations
+
+यसमा एउटा Smart Notification Center चाहिन्छ।
+
+उदाहरण:
+
+| Notification | Recommendation |
+|---|---|
+| RAM usage high | Review high-memory apps |
+| Disk space low | Analyze large files |
+| Startup apps high | Review startup programs |
+| Updates available | Review updates |
+| Battery health warning | Check battery status |
+| Large cache detected | Review cleanup |
+| Security warning | Open Security Center |
+
+Notification लाई तीनवटा priority मा वर्गीकरण गर्ने:
+
+- Critical — तुरुन्त ध्यान दिनुपर्ने।
+- Warning — समीक्षा गर्नुपर्ने।
+- Information — सामान्य जानकारी।
+
+---
+
+# 4. Cross-Platform Feature Compatibility
+
+यो project को सबैभन्दा चुनौतीपूर्ण भाग हो।
+
+हामीले Windows मा काम गर्ने feature लाई Linux र macOS मा पनि जबर्जस्ती चलाउन खोज्नु हुँदैन।
+
+| Feature | Windows | Linux | macOS | Android |
+|---|---|---|---|---|
+| Floating Button | Yes | Yes | Yes | Yes |
+| RAM Monitor | Yes | Yes | Yes | Limited |
+| CPU Monitor | Yes | Yes | Yes | Limited |
+| Disk Analyzer | Yes | Yes | Yes | Yes |
+| Junk Cleaner | Yes | Yes | Yes | Limited |
+| App Uninstall | Yes | Yes | Yes | Yes |
+| App Updates | Yes | Yes | Yes | Limited |
+| Startup Manager | Yes | Yes | Yes | Limited |
+| Service Manager | Yes | Yes | Yes | Limited |
+| Screenshot | Yes | Yes | Yes | Yes |
+| Screen Recorder | Yes | Yes | Yes | Yes |
+| Battery Manager | Yes | Yes | Yes | Yes |
+| Antivirus Integration | Yes | Yes | Yes | Limited |
+| AI Assistant | Yes | Yes | Yes | Yes |
+
+यहाँ Yes भन्नाले platform-specific implementation उपलब्ध गराउन सकिने भन्ने हो; सबै सुविधाको अधिकार र सीमा एउटै हुँदैन।
+
+### विशेष Android Limitation
+
+Android मा सामान्य third-party application ले:
+
+- सबै apps को cache स्वतन्त्र रूपमा clear गर्न सक्दैन।
+- अरू apps को RAM जबर्जस्ती घटाउन सक्दैन।
+- System applications uninstall गर्न स्वतन्त्र अनुमति पाउँदैन।
+- अन्य apps को background activity पूर्ण रूपमा नियन्त्रण गर्न सक्दैन।
+
+यसका लागि Android को native permission system, ADB र वैकल्पिक Shizuku integration चाहिन्छ। Shizuku प्रयोग गर्ने सुविधाहरू opt-in हुनुपर्छ।
+
+---
+
+# 5. Technical Architecture — कुन Technology प्रयोग गर्ने?
+
+मेरो सिफारिसमा यो project को मुख्य desktop architecture **Tauri 2 + Rust + TypeScript** हुनुपर्छ।
+
+तपाईंले पहिले नै Flutter, Tauri र Rust प्रयोग गरिरहनुभएको development ecosystem सँग पनि यो मेल खान्छ।
+
+| Layer | Recommended Technology | Purpose |
+|---|---|---|
+| Desktop Framework | Tauri 2 | Windows/Linux/macOS |
+| Core Engine | Rust | System operations |
+| Frontend | React + TypeScript | UI |
+| UI Styling | Tailwind CSS | Design system |
+| Animation | Motion | FAB and popup animation |
+| Charts | Recharts | System monitoring |
+| Database | SQLite | Local history/settings |
+| System Monitoring | sysinfo + native APIs | CPU/RAM/processes |
+| Windows Integration | Win32 / PowerShell / WinGet | Native operations |
+| Linux Integration | procfs / systemd / Package Managers | Native operations |
+| macOS Integration | Native APIs / Swift helpers | Native operations |
+| Android | Kotlin + Jetpack Compose | Android companion |
+| AI | Gemini API | Intelligent recommendations |
+| Authentication | Optional | Cloud sync, if needed |
+
+### Proposed Architecture
+
+```text
+             MINDSparQ UNIVERSAL OS
+                       |
+              FLOATING CONTROL HUB
+                       |
+             UNIFIED FRONTEND (React)
+                       |
+               APPLICATION CORE
+                       |
+          ┌────────────┴────────────┐
+          |                         |
+     RUST CORE ENGINE          AI ENGINE
+          |                         |
+   ┌──────┼────────┐          Gemini API
+   |      |        |          Local AI
+Windows Linux    macOS        Recommendations
+   |      |        |
+   └──────┴────────┘
+          |
+     ANDROID BRIDGE
+          |
+   Kotlin Companion App
+          |
+      ADB / Shizuku
+```
+
+### एउटा महत्त्वपूर्ण Architecture Decision
+
+Desktop मा Tauri प्रयोग गर्ने र Android मा Kotlin प्रयोग गर्ने सिफारिस गर्छु।
+
+किन?
+
+- Tauri ले desktop मा native system integration गर्न सजिलो बनाउँछ।
+- Rust ले कम resource consumption भएको core engine बनाउन मद्दत गर्छ।
+- Kotlin ले Android को native permissions र system APIs राम्रोसँग प्रयोग गर्न दिन्छ।
+- React ले सबै platform मा लगभग एउटै design system कायम राख्न मद्दत गर्छ।
+
+सबै कुरा एउटै framework बाट जबर्जस्ती बनाउँदा Android र desktop का native सुविधामा अनावश्यक सीमा आउन सक्छ।
+
+---
+
+# 6. Floating FAB को Technical Implementation
+
+Tauri 2 मा transparent windows, custom window configuration, always-on-top र draggable window सम्बन्धी सुविधाहरू छन्। त्यसैले desktop FAB निर्माण गर्न यो उपयुक्त आधार हो। [Tauri](https://v2.tauri.app/learn/window-customization/?utm_source=chatgpt.com)
+
+तर Linux मा compositor र desktop environment अनुसार transparent window तथा global shortcuts को व्यवहार फरक हुन सक्छ। Windows, macOS र Linux मा वास्तविक testing अनिवार्य छ।
+
+### FAB का लागि दुईवटा Window राख्ने
+
+**Window A: Floating Button**
+
+- केवल 50 × 50 px.
+- Transparent background.
+- Always on top.
+- Draggable.
+- Minimal memory consumption.
+- No unnecessary animation loops.
+
+**Window B: Popup Panel**
+
+- लगभग 360 × 560 px.
+- Rounded corners.
+- Transparent shadow.
+- Animated dropdown.
+- Searchable features.
+- Quick system status.
+- Scrollable menu.
+
+दुवै छुट्टाछुट्टै window भए पनि एउटै application process र core engine प्रयोग गर्ने।
+
+### FAB State Management
+
+```text
+FAB STATES
+
+1. IDLE
+   Small floating icon
+
+2. HOVER
+   Small tooltip / preview
+
+3. EXPANDED
+   Main popup menu
+
+4. SEARCH
+   Quick feature search
+
+5. ACTION
+   Running selected operation
+
+6. SUCCESS
+   Operation completed
+
+7. ERROR
+   Error with explanation
+
+8. HIDDEN
+   FAB temporarily hidden
+```
+
+### Performance Requirements
+
+| Component | Target |
+|---|---|
+| Idle RAM | Target below 80 MB |
+| Idle CPU | Near 0% |
+| Popup opening | Target below 200 ms |
+| UI animation | 60 FPS where supported |
+| Background monitoring | Configurable interval |
+| Network | No unnecessary network activity |
+| Startup | Lightweight and optional |
+
+यी development targets हुन्, guaranteed performance होइनन्। वास्तविक benchmark Windows, Linux र macOS मा गर्नुपर्छ।
+
+---
+
+# 7. System Safety Architecture
+
+यो application ले computer को system files, application data र services मा काम गर्ने भएकाले security अत्यन्तै महत्त्वपूर्ण छ।
+
+मेरो सिफारिसमा पाँचवटा safety layers राख्नुपर्छ।
+
+### Layer 1: Read-Only Scanner
+
+पहिले system scan गर्ने।
+
+- RAM.
+- CPU.
+- Storage.
+- Processes.
+- Installed applications.
+- Startup programs.
+- Cache.
+- Temporary files.
+
+यसले केही पनि delete वा modify गर्दैन।
+
+### Layer 2: Recommendation Engine
+
+कुन कुरा हटाउन सुरक्षित छ भन्ने विश्लेषण।
+
+उदाहरण:
+
+| Item | Risk | Action |
+|---|---|---|
+| Temporary files | Low | Review |
+| Browser cache | Low–Medium | Review |
+| Gradle cache | Medium | Review |
+| System logs | Medium | Review |
+| User documents | High | Protect |
+| System directories | Critical | Block |
+
+### Layer 3: Preview Before Action
+
+Delete गर्नुअघि:
+
+```text
+CLEANUP PREVIEW
+
+Files found: 2,450
+Total size: 3.4 GB
+
+Safe cleanup candidates: 1.2 GB
+Review required: 2.2 GB
+
+[View Files] [Cancel] [Continue]
+```
+
+### Layer 4: Permission-Based Execution
+
+- Normal cleanup: User confirmation.
+- Administrator operations: OS elevation prompt.
+- Uninstall: Confirmation.
+- System service changes: Explicit confirmation.
+- Critical operations: Additional confirmation.
+
+### Layer 5: Activity History
+
+- What was cleaned?
+- What was changed?
+- Which application was removed?
+- When was it performed?
+- How much storage was reclaimed?
+- Was the operation successful?
+
+**महत्त्वपूर्ण:** Backup र recovery support बिना aggressive cleaning feature release गर्नु हुँदैन।
+
+---
+
+# 8. एउटै Application मा थप्न सकिने Advanced Features
+
+अहिलेको 15 modules बाहेक भविष्यमा यी सुविधाहरू पनि राख्न सकिन्छ।
+
+| No. | Advanced Feature | उपयोग |
+|---|---|---|
+| 1 | Smart Search | सबै tools एकै ठाउँबाट खोज्ने |
+| 2 | Quick Command | छोटो command बाट system action |
+| 3 | Custom Shortcuts | आफ्नो shortcut बनाउने |
+| 4 | Workflow Automation | बारम्बार हुने काम automate गर्ने |
+| 5 | Scheduled Cleaning | निर्धारित समयमा cleaning |
+| 6 | System Health Score | Overall system condition |
+| 7 | Performance History | समयअनुसार performance |
+| 8 | Network Monitor | Live network activity |
+| 9 | Port Monitor | Open ports र connections |
+| 10 | Driver Information | Installed driver details |
+| 11 | Disk Health | SMART status |
+| 12 | Hardware Temperature | CPU/GPU temperature |
+| 13 | File Recovery Integration | Recovery tools launch |
+| 14 | Backup Center | Important files backup |
+| 15 | Restore Center | उपलब्ध backup restore |
+| 16 | App Profiles | Development, Study, Gaming |
+| 17 | Focus Mode | Distraction control |
+| 18 | Gaming Mode | Background resource recommendations |
+| 19 | Developer Mode | Build/cache management |
+| 20 | Cloud Sync | Settings synchronization |
+| 21 | QR Tools | Generate and scan QR |
+| 22 | AI Troubleshooter | System problem analysis |
+| 23 | Plugin System | Future tools integration |
+| 24 | Multi-device Dashboard | Connected devices overview |
+| 25 | Remote Monitoring | Authorized devices monitoring |
+
+### विशेष: Developer Mode
+
+तपाईंले विकास गरिरहेका Flutter, Android, Rust, Node.js र Python projects लाई ध्यानमा राखेर यो एउटा विशेष feature बनाउनुपर्छ।
+
+यसमा:
+
+- Flutter Doctor.
+- Dart Cache Analysis.
+- Gradle Cache Analysis.
+- Android SDK Information.
+- ADB Device Manager.
+- Emulator Detection.
+- Node.js Environment.
+- npm/pnpm/yarn Cache.
+- Python Virtual Environment Manager.
+- Rust Cargo Cache.
+- Docker Storage Analysis.
+- Git Repository Health.
+- Build Folder Analyzer.
+- Disk Usage by Project.
+
+एउटै क्लिकमा Development Environment को स्थिति बुझ्न र अनावश्यक build artifacts हटाउन सकिनेछ।
+
+तर Project Source Code, `.git`, `.env`, database र user data लाई default मा सुरक्षित राख्नुपर्छ।
+
+---
+
+# 9. Application को Complete Navigation Structure
+
+सबै सुविधालाई एउटै menu मा राख्दा popup अव्यवस्थित हुन्छ। त्यसैले FAB मा Quick Access र Full Dashboard मा Detailed Management राखौँ।
+
+```text
+MINDSparQ UNIVERSAL CONTROL CENTER
+│
+├── 01. HOME
+│   ├── System Health
+│   ├── Performance Overview
+│   ├── Quick Boost
+│   └── Notifications
+│
+├── 02. CLEANER
+│   ├── Junk Cleaner
+│   ├── Privacy Cleaner
+│   ├── Developer Cleaner
+│   ├── Cache Cleaner
+│   └── Scheduled Cleaning
+│
+├── 03. APPS
+│   ├── Installed Apps
+│   ├── Install Apps
+│   ├── Update Apps
+│   ├── Uninstall Apps
+│   ├── Deep Uninstall
+│   └── App Permissions
+│
+├── 04. PERFORMANCE
+│   ├── CPU Monitor
+│   ├── RAM Monitor
+│   ├── Process Manager
+│   ├── Startup Manager
+│   └── Service Manager
+│
+├── 05. STORAGE
+│   ├── Disk Analyzer
+│   ├── Large Files
+│   ├── Duplicate Files
+│   ├── Folder Analyzer
+│   └── Storage History
+│
+├── 06. SECURITY
+│   ├── Security Status
+│   ├── Firewall
+│   ├── Antivirus Integration
+│   ├── Privacy Audit
+│   └── Network Monitor
+│
+├── 07. HARDWARE
+│   ├── CPU / GPU
+│   ├── RAM
+│   ├── Battery
+│   ├── Temperature
+│   └── Disk Health
+│
+├── 08. TOOLBOX
+│   ├── Screenshot
+│   ├── Screen Recorder
+│   ├── Calculator
+│   ├── Notes
+│   ├── Clipboard
+│   ├── File Tools
+│   └── Network Tools
+│
+├── 09. DEVELOPER
+│   ├── Flutter
+│   ├── Android
+│   ├── Gradle
+│   ├── Node.js
+│   ├── Python
+│   ├── Rust
+│   └── Docker
+│
+├── 10. AI ASSISTANT
+│   ├── System Diagnosis
+│   ├── Smart Recommendations
+│   ├── Troubleshooting
+│   └── AI Automation
+│
+├── 11. DEVICES
+│   ├── Windows
+│   ├── Linux
+│   ├── macOS
+│   └── Android
+│
+└── 12. SETTINGS
+    ├── Appearance
+    ├── Floating Button
+    ├── Notifications
+    ├── Permissions
+    ├── Automation
+    ├── Privacy
+    └── About
+```
+
+---
+
+# 10. Google AI Studio बाट कसरी बनाउने?
+
+यहाँ एउटा महत्त्वपूर्ण कुरा बुझ्नुपर्छ।
+
+**Google AI Studio ले यो पूरा application को frontend र Android application बनाउन मद्दत गर्छ, तर Windows/Linux/macOS को वास्तविक system management functionality केवल web application बनाएर सम्भव हुँदैन।**
+
+Google AI Studio को Build Mode ले React-based full-stack applications र Kotlin + Jetpack Compose आधारित Android applications बनाउन सक्छ। GitHub synchronization तथा ZIP export पनि उपलब्ध छन्। [Google AI](https://ai.google.dev/gemini-api/docs/aistudio-build-mode?authuser=467\&utm_source=chatgpt.com)
+
+त्यसैले हाम्रो development process यस्तो हुनुपर्छ:
+
+```text
+GOOGLE AI STUDIO
+       |
+       v
+DESIGN + UI + APPLICATION LOGIC
+       |
+       v
+GITHUB REPOSITORY
+       |
+       v
+LOCAL DEVELOPMENT
+       |
+       v
+TAURI 2 + RUST CORE
+       |
+       v
+NATIVE OS INTEGRATIONS
+       |
+       v
+WINDOWS / LINUX / MACOS BUILDS
+       |
+       v
+ANDROID COMPANION (KOTLIN)
+```
+
+### मेरो प्रस्तावित Repository
+
+```text
+MindSparQ-Universal-Control-Center/
+│
+├── apps/
+│   ├── desktop/
+│   │   ├── src/
+│   │   └── src-tauri/
+│   │
+│   ├── android/
+│   │   └── app/
+│   │
+│   └── web-dashboard/
+│
+├── packages/
+│   ├── ui/
+│   ├── design-system/
+│   ├── shared-types/
+│   ├── api-contracts/
+│   └── feature-registry/
+│
+├── core/
+│   ├── system-monitor/
+│   ├── cleaner-engine/
+│   ├── app-manager/
+│   ├── process-manager/
+│   ├── storage-analyzer/
+│   ├── security-engine/
+│   ├── notification-engine/
+│   └── permission-manager/
+│
+├── platforms/
+│   ├── windows/
+│   ├── linux/
+│   ├── macos/
+│   └── android/
+│
+├── ai/
+│   ├── system-diagnosis/
+│   ├── recommendation-engine/
+│   └── automation/
+│
+├── docs/
+│   ├── PRD.md
+│   ├── ARCHITECTURE.md
+│   ├── SECURITY.md
+│   ├── API.md
+│   └── IMPLEMENTATION_PLAN.md
+│
+└── README.md
+```
+
+यो proposed structure हो। AI Studio बाट प्रारम्भिक UI बनाउन सकिन्छ, त्यसपछि GitHub मार्फत Rust/Tauri र native integrations थप्ने।
+
+# 11. Step-by-Step Implementation Roadmap
+
+मेरो सिफारिसमा एकैचोटि 100 वटा feature बनाउन खोज्नु हुँदैन। तर सुरुदेखि नै complete architecture डिजाइन गर्नुपर्छ, ताकि पछि नयाँ module थप्दा पुरानो code बिग्रिनु नपरोस्।
+
+## PHASE A — Foundation & Interface
+
+| Step | Implementation | Deliverable |
+|---|---|---|
+| A1 | Complete PRD and architecture | Project specification |
+| A2 | Design system | UI components |
+| A3 | Floating FAB | Working floating button |
+| A4 | Animated popup | Expandable menu |
+| A5 | Full dashboard | Main application |
+| A6 | Navigation system | All module navigation |
+| A7 | Theme system | Light/Dark modes |
+| A8 | Settings | User customization |
+| A9 | Local database | SQLite integration |
+| A10 | Notification system | Notification center |
+
+**Phase A पूरा भएपछि:** हामीसँग professional-looking application हुनेछ, जसमा FAB र सबै modules को वास्तविक navigation चल्नेछ।
+
+## PHASE B — Core System Engine
+
+| Step | Implementation |
+|---|---|
+| B1 | CPU/RAM monitoring |
+| B2 | Process monitoring |
+| B3 | Storage analysis |
+| B4 | Junk file scanner |
+| B5 | Safe cleaning engine |
+| B6 | Application manager |
+| B7 | Software updater |
+| B8 | Startup manager |
+| B9 | Service manager |
+| B10 | Hardware monitoring |
+| B11 | Battery manager |
+| B12 | Security integration |
+| B13 | Screenshot and recorder |
+| B14 | Developer cleaner |
+| B15 | Activity history |
+
+यस चरणमा Linux लाई पहिलो working target बनाउन सकिन्छ, त्यसपछि Windows र macOS का native adapters तयार गर्ने।
+
+## PHASE C — Advanced Intelligence & Expansion
+
+| Step | Implementation |
+|---|---|
+| C1 | AI system diagnosis |
+| C2 | Smart recommendations |
+| C3 | AI troubleshooting |
+| C4 | Workflow automation |
+| C5 | Scheduled cleaning |
+| C6 | App profiles |
+| C7 | Advanced security |
+| C8 | Remote device monitoring |
+| C9 | Android companion |
+| C10 | ADB integration |
+| C11 | Shizuku integration |
+| C12 | Plugin architecture |
+| C13 | Cloud synchronization |
+| C14 | Cross-platform testing |
+| C15 | Production release |
+
+### Release Strategy
+
+1. Version 0.1 — FAB + Dashboard.
+2. Version 0.2 — System Monitoring.
+3. Version 0.3 — Cleaner.
+4. Version 0.4 — App Manager.
+5. Version 0.5 — Toolbox.
+6. Version 0.6 — AI Assistant.
+7. Version 0.7 — Windows/macOS integration.
+8. Version 0.8 — Android companion.
+9. Version 1.0 — Complete Universal Control Center.
+
+---
+
+# 12. Google AI Studio का लागि Master Development Prompt
+
+तलको Prompt Google AI Studio को Build Mode मा प्रयोग गर्ने गरी तयार गरिएको छ।
+
+मेरो सुझाव: सुरुमा सम्पूर्ण application को design, navigation, component architecture र project foundation बनाउन लगाउने। त्यसपछि Phase A, B र C अनुसार implementation गराउने।
+
+### MASTER PROMPT
+
+यो Prompt English मा राखेको छु, किनकि technical requirements र code generation का लागि यसले स्पष्ट specification दिन्छ।
+
+# PROJECT: MINDSparQ UNIVERSAL CONTROL CENTER
+
+## 1. PROJECT VISION
+
+Build a professional, production-oriented, cross-platform Universal System Control Center that combines the best capabilities of Microsoft PC Manager, BleachBit, TMOP, UniGetUI, Pearcleaner, SD Maid SE, and other advanced system management utilities.
+
+The product must provide a compact, movable Floating Action Button (FAB) that opens an elegant animated control panel.
+
+The application should eventually support:
+
+- Windows
+- Linux
+- macOS
+- Android
+
+Product philosophy:
+
+"One Floating Button. Complete Device Control."
+
+## 2. CORE ARCHITECTURE
+
+Use the following architecture:
+
+Desktop:
+- Tauri 2
+- Rust
+- React
+- TypeScript
+- Tailwind CSS
+- SQLite
+
+Android:
+- Kotlin
+- Jetpack Compose
+- Android native APIs
+
+Shared:
+- Reusable UI components
+- Shared TypeScript interfaces
+- Feature registry
+- Platform capability registry
+- Common design tokens
+- Permission management contracts
+
+AI:
+- Gemini API
+- Server-side API key management
+- AI system diagnosis
+- Intelligent recommendations
+
+Never simulate native system functionality with fake data in production.
+
+## 3. FLOATING CONTROL CENTER
+
+Build a compact floating button with:
+
+- Draggable positioning
+- Always-on-top option
+- Configurable opacity
+- Hover preview
+- Click-to-expand
+- Double-click dashboard access
+- Right-click settings
+- Custom keyboard shortcut
+- Multi-monitor support
+- Auto-hide option
+- Startup launch option
+
+The expanded panel must have:
+
+- Smooth scale and fade transitions
+- Slide animations
+- Staggered menu items
+- Rounded corners
+- Professional shadows
+- Responsive layout
+- Keyboard accessibility
+- Reduced-motion support
+
+Create separate floating and popup windows in the desktop architecture.
+
+## 4. FEATURE MODULES
+
+Implement the following modules:
+
+1. System Dashboard
+2. Smart PC Boost
+3. Advanced Junk Cleaner
+4. Privacy Cleaner
+5. Developer Cache Cleaner
+6. Application Manager
+7. Deep Uninstaller
+8. Software Update Center
+9. Process Manager
+10. Startup Manager
+11. Service Manager
+12. Storage Analyzer
+13. Duplicate File Finder
+14. Hardware Monitor
+15. Battery Manager
+16. Security Center
+17. Network Monitor
+18. Screenshot Tool
+19. Screen Recorder
+20. Productivity Toolbox
+21. Developer Toolbox
+22. AI System Assistant
+23. Notification Center
+24. Workflow Automation
+25. Device Manager
+26. Settings and Permissions
+
+## 5. PLATFORM ADAPTERS
+
+Implement a modular native integration architecture.
+
+Windows:
+- Windows process APIs
+- PowerShell integration
+- WinGet
+- Windows Defender status
+- Startup management
+- Windows services
+- Native screenshot and recording APIs
+
+Linux:
+- procfs
+- systemd where available
+- APT
+- DNF
+- Pacman
+- Flatpak
+- Snap
+- Linux storage and hardware APIs
+
+macOS:
+- Native process monitoring
+- Homebrew
+- Application management
+- Login items
+- LaunchAgents
+- LaunchDaemons
+- Native security status
+- Screen capture permissions
+
+Android:
+- PackageManager
+- Storage Access Framework
+- UsageStatsManager
+- MediaProjection
+- ADB integration
+- Optional Shizuku integration
+
+Use feature detection to determine platform capabilities.
+
+Never display an unsupported feature as functional.
+
+## 6. CLEANING ENGINE
+
+Implement a safe scanning and cleaning architecture.
+
+Requirements:
+
+- Read-only scanning first
+- Categorized cleanup candidates
+- File-size analysis
+- Risk classification
+- Cleanup preview
+- User confirmation
+- Permission validation
+- Operation logging
+- Error handling
+- Recovery recommendations
+
+Never automatically delete:
+
+- User documents
+- Source code
+- Database files
+- System-critical files
+- Personal application data
+
+Developer cleanup must support:
+
+- Gradle
+- Flutter
+- Dart
+- Android SDK
+- npm
+- pnpm
+- Yarn
+- Python
+- Rust Cargo
+- Docker
+- IDE caches
+
+Never blindly delete entire developer caches.
+
+## 7. APPLICATION MANAGER
+
+Create a unified application management interface.
+
+Features:
+
+- Installed applications
+- Application details
+- Installation source
+- Version
+- Application size
+- Updates
+- Install
+- Uninstall
+- Batch uninstall
+- Leftover file analysis
+- Startup status
+- Application permissions
+
+Use the native package manager of each platform.
+
+Never bypass operating-system confirmation dialogs or privilege controls.
+
+## 8. PERFORMANCE MONITORING
+
+Implement:
+
+- CPU usage
+- RAM usage
+- GPU usage where available
+- Disk usage
+- Network activity
+- Process list
+- Startup applications
+- Service information
+- Hardware temperature where available
+- Resource usage history
+
+Provide intelligent resource-saving recommendations.
+
+Do not promise arbitrary RAM reduction.
+
+## 9. AI ASSISTANT
+
+Implement an intelligent assistant that can:
+
+- Diagnose slow computers
+- Analyze resource consumption
+- Identify storage problems
+- Explain system warnings
+- Recommend optimization actions
+- Explain risks
+- Generate maintenance reports
+
+AI must never execute privileged system commands directly.
+
+All system operations must go through validated native functions and permission checks.
+
+## 10. DESIGN SYSTEM
+
+Design a premium, minimalist, enterprise-grade interface.
+
+Visual direction:
+
+- Modern macOS-inspired UI
+- Microsoft Fluent-inspired interaction patterns
+- Clean typography
+- Consistent iconography
+- Professional spacing
+- Subtle animations
+- Light and dark modes
+- Accessible contrast
+- Responsive layouts
+
+Avoid excessive gradients, oversized cards, unnecessary decorations, and cluttered dashboards.
+
+The floating panel must remain compact.
+
+The full dashboard must provide detailed controls.
+
+## 11. PERFORMANCE REQUIREMENTS
+
+Optimize for low-resource computers.
+
+Requirements:
+
+- Minimal background activity
+- Event-driven monitoring
+- Configurable polling intervals
+- Efficient Rust backend
+- Lazy loading
+- Asynchronous operations
+- Virtualized long lists
+- Efficient SQLite queries
+- No unnecessary network calls
+
+Set measurable performance targets and verify them through benchmarks.
+
+## 12. SECURITY REQUIREMENTS
+
+Implement:
+
+- Least-privilege architecture
+- Explicit permissions
+- Command allowlists
+- Input validation
+- Path validation
+- Safe process execution
+- Privilege separation
+- Audit logs
+- Secure API key management
+- Confirmation for destructive actions
+
+Never expose arbitrary shell execution to the frontend or AI model.
+
+## 13. DEVELOPMENT RULES
+
+Follow these rules strictly:
+
+1. Build real functionality, not demonstration-only screens.
+2. Never use fake system metrics in production.
+3. Do not generate placeholder modules and claim they are complete.
+4. Keep platform-specific code isolated.
+5. Use reusable components.
+6. Maintain strict TypeScript types.
+7. Write modular Rust services.
+8. Include meaningful error handling.
+9. Test every native integration.
+10. Document platform limitations.
+11. Maintain a feature implementation checklist.
+12. Do not break existing working features.
+13. Never execute destructive operations without explicit authorization.
+
+## 14. IMPLEMENTATION ORDER
+
+PHASE A:
+- Project foundation
+- Design system
+- Floating button
+- Animated popup
+- Dashboard
+- Navigation
+- Themes
+- Settings
+
+PHASE B:
+- System monitoring
+- Process management
+- Storage analyzer
+- Cleaner
+- Application manager
+- Update manager
+- Developer cleaner
+- Security integration
+- Toolbox
+
+PHASE C:
+- AI assistant
+- Smart recommendations
+- Automation
+- Advanced security
+- Android companion
+- Cross-platform integration
+- Testing
+- Production packaging
+
+## 15. FIRST TASK
+
+Do not attempt to implement every feature immediately.
+
+First:
+
+1. Create the complete project architecture.
+2. Establish the design system.
+3. Implement the floating button.
+4. Implement the animated popup.
+5. Implement the dashboard.
+6. Build reusable navigation and UI components.
+7. Establish typed contracts for native system integrations.
+8. Create a detailed implementation checklist.
+
+The first release must have a real, functional foundation.
+
+Before proceeding to the next phase, inspect the existing implementation, test it, and report completed, incomplete, and blocked features separately.
+
+---
+
+# 13. मेरो अन्तिम Technical Recommendation
+
+यो प्रोजेक्ट सफल बनाउन तीनवटा कुरा विशेष महत्त्वपूर्ण छन्।
+
+**पहिलो: Floating UI र System Engine अलग राख्ने।**
+
+FAB सानो र lightweight हुनुपर्छ। सबै monitoring र cleaning logic popup भित्र राख्नु हुँदैन। Rust backend ले काम गर्नुपर्छ।
+
+**दोस्रो: Android र Desktop लाई एउटै UI मा सीमित नगर्ने।**
+
+Android मा Kotlin companion application बनाउने। Desktop मा Tauri प्रयोग गर्ने। एउटै design language र feature contracts कायम राख्ने।
+
+**तेस्रो: Cleaner भन्दा System Intelligence मा जोड दिने।**
+
+सामान्य cleaner ले junk files हटाउँछ। हाम्रो एपले चाहिँ किन computer slow भयो, कुन application ले कति RAM खायो, कुन cache हटाउँदा कति space खाली हुन्छ, कुन startup application बन्द गर्दा फाइदा हुन्छ भन्ने कुरा पनि बुझाउनुपर्छ।
+
+### थप अध्ययनका लागि उत्कृष्ट Resources
+
+- [Cross Cleaner – Cross-platform cleaning engine](https://cross-cleaner.github.io/?utm_source=chatgpt.com)
+- [Tauri 2 Documentation](https://v2.tauri.app/?utm_source=chatgpt.com)
+- [Rust Documentation](https://doc.rust-lang.org/book/?utm_source=chatgpt.com)
+- [Google AI Studio Build Mode](https://ai.google.dev/gemini-api/docs/aistudio-build-mode?utm_source=chatgpt.com)
+- [Android Developers](https://developer.android.com/?utm_source=chatgpt.com)
+- [Shizuku Project](https://github.com/RikkaApps/Shizuku?utm_source=chatgpt.com)
+
+---
+
+## 14. अब हाम्रो Development Strategy
+
+मेरो अन्तिम सुझाव:
+
+| Decision | Recommendation |
+|---|---|
+| Product Name | MindSparQ Universal Control Center |
+| Short Name | MS Control |
+| Desktop Framework | Tauri 2 |
+| Core Language | Rust |
+| UI | React + TypeScript |
+| Android | Kotlin |
+| AI | Gemini |
+| Database | SQLite |
+| First Target | Linux |
+| Second Target | Windows |
+| Third Target | macOS |
+| Fourth Target | Android |
+| Implementation | A → B → C |
+| Architecture | Complete from Day 1 |
+| Execution | Incremental and tested |
+
+**एउटा कुरा विशेष रूपमा ध्यान दिनुहोस्:** AI Studio मा सुरुमा UI र architecture तयार पार्नुहोस्। त्यसपछि GitHub मा sync गरेर स्थानीय development environment मा Tauri, Rust र native OS APIs थप्नुहोस्। Google AI Studio को web preview ले वास्तविक desktop FAB, native uninstall, system cleaning वा privileged process management प्रमाणित गर्दैन।
+
+### अबको सबैभन्दा सही कदम
+
+पहिले **Phase A को पूर्ण implementation** गरौँ, तर Phase B र C का लागि आवश्यक सबै API contracts, feature registry, permission architecture र module interfaces सुरुदेखि नै तयार राखौँ।
+
+यसरी बनाउँदा हामीले फेरि-फेरि architecture परिवर्तन गर्नुपर्दैन र अन्ततः एउटा सानो floating button बाट सम्पूर्ण computer management गर्न सकिने वास्तविक, lightweight र professional product बनाउन सक्छौँ।

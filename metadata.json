@@ -1,0 +1,6 @@
+{
+  "name": "MindSparQ Universal Control Center",
+  "description": "Cross-platform universal system control center with a movable floating control hub, live telemetry, safe cleanup, quick tools, and Gemini-powered diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
