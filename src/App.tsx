@@ -21,6 +21,7 @@ import {
 import { BrandMark } from './components/BrandMark.tsx';
 import { FloatingControlHub } from './components/FloatingControlHub.tsx';
 import { api } from './lib/api.ts';
+import { useBatteryStatus } from './lib/useBatteryStatus.ts';
 import { AiAssistantModule } from './modules/AiAssistantModule.tsx';
 import { CleanerModule } from './modules/CleanerModule.tsx';
 import { OverviewModule } from './modules/OverviewModule.tsx';
@@ -35,11 +36,12 @@ import {
   SettingsModule,
 } from './modules/SystemOpsModules.tsx';
 import { ToolboxModule } from './modules/ToolboxModule.tsx';
-import { DEFAULT_SETTINGS, NAV_MODULES } from './shared/registry.ts';
+import { DEFAULT_SETTINGS, NAV_MODULES, POWER_PROFILES } from './shared/registry.ts';
 import type {
   AppSettings,
   FabSettings,
   NavModuleId,
+  PowerProfile,
   SmartNotification,
   SystemMetricsSnapshot,
 } from './shared/types.ts';
@@ -137,6 +139,60 @@ export default function App() {
     },
     [],
   );
+
+  const handleSelectPowerProfile = useCallback((profile: PowerProfile) => {
+    const meta = POWER_PROFILES.find((p) => p.id === profile) ?? POWER_PROFILES[1];
+    setSettings((prev) => {
+      const enablingSaver = profile === 'power-saver';
+      const next: AppSettings = {
+        ...prev,
+        pollingIntervalMs: meta.pollingIntervalMs,
+        reducedMotion: enablingSaver ? true : prev.power.previousReducedMotion,
+        power: {
+          ...prev.power,
+          batterySaverEnabled: enablingSaver,
+          profile,
+          previousPollingMs: enablingSaver ? prev.pollingIntervalMs : meta.pollingIntervalMs,
+          previousReducedMotion: enablingSaver ? prev.reducedMotion : prev.power.previousReducedMotion,
+        },
+      };
+      void api.saveSettings(next).catch(() => {});
+      return next;
+    });
+  }, []);
+
+  const handleToggleBatterySaver = useCallback(() => {
+    setSettings((prev) => {
+      const nextEnabled = !prev.power.batterySaverEnabled;
+      const saverMeta = POWER_PROFILES[0];
+      const next: AppSettings = nextEnabled
+        ? {
+            ...prev,
+            pollingIntervalMs: saverMeta.pollingIntervalMs,
+            reducedMotion: true,
+            power: {
+              batterySaverEnabled: true,
+              profile: 'power-saver',
+              previousPollingMs: prev.pollingIntervalMs,
+              previousReducedMotion: prev.reducedMotion,
+            },
+          }
+        : {
+            ...prev,
+            pollingIntervalMs: prev.power.previousPollingMs || 3000,
+            reducedMotion: prev.power.previousReducedMotion,
+            power: {
+              ...prev.power,
+              batterySaverEnabled: false,
+              profile: prev.power.previousPollingMs <= 2000 ? 'performance' : 'balanced',
+            },
+          };
+      void api.saveSettings(next).catch(() => {});
+      return next;
+    });
+  }, []);
+
+  const batteryStatus = useBatteryStatus(settings.power.profile, metrics?.battery);
 
   const handleNavigate = useCallback((moduleId: NavModuleId, subTool?: string) => {
     setActiveModule(moduleId);
@@ -315,6 +371,10 @@ export default function App() {
               history={history}
               notifications={notifications}
               loading={metricsLoading}
+              powerSettings={settings.power}
+              batteryStatus={batteryStatus}
+              onToggleBatterySaver={handleToggleBatterySaver}
+              onSelectPowerProfile={handleSelectPowerProfile}
               onRefresh={() => void fetchMetrics()}
               onNavigate={handleNavigate}
             />
@@ -347,7 +407,11 @@ export default function App() {
       <FloatingControlHub
         metrics={metrics}
         fabSettings={settings.fab}
+        powerSettings={settings.power}
+        batteryStatus={batteryStatus}
         reducedMotion={settings.reducedMotion}
+        onToggleBatterySaver={handleToggleBatterySaver}
+        onSelectPowerProfile={handleSelectPowerProfile}
         onNavigate={handleNavigate}
         onUpdateFab={handleUpdateFab}
         onOpenDashboard={() => {

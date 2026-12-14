@@ -8,6 +8,7 @@ import type {
   CleanupPreviewResponse,
   DeveloperToolchainItem,
   DuplicateGroup,
+  HostBatteryInfo,
   NetworkInterfaceSummary,
   ProcessInfo,
   SecurityCheckItem,
@@ -186,6 +187,49 @@ export function getLiveProcesses(limit = 40): ProcessInfo[] {
   return processes.slice(0, limit);
 }
 
+function countActiveProcessesFast(): number {
+  if (process.platform !== 'linux') return 1;
+  try {
+    const entries = fs.readdirSync('/proc');
+    let count = 0;
+    for (const entry of entries) {
+      if (/^\d+$/.test(entry)) count += 1;
+    }
+    return count;
+  } catch {
+    return 1;
+  }
+}
+
+function readHostPowerSupply(): HostBatteryInfo {
+  if (process.platform !== 'linux') {
+    return { present: false, percent: null, status: null, source: 'none' };
+  }
+  const powerDir = '/sys/class/power_supply';
+  try {
+    if (!fs.existsSync(powerDir)) {
+      return { present: false, percent: null, status: null, source: 'none' };
+    }
+    const entries = fs.readdirSync(powerDir);
+    const bat = entries.find((e) => /^BAT\d+$/i.test(e));
+    if (!bat) {
+      return { present: false, percent: null, status: null, source: 'none' };
+    }
+    const capPath = path.join(powerDir, bat, 'capacity');
+    const statusPath = path.join(powerDir, bat, 'status');
+    const percentRaw = fs.existsSync(capPath) ? Number(fs.readFileSync(capPath, 'utf8').trim()) : NaN;
+    const status = fs.existsSync(statusPath) ? fs.readFileSync(statusPath, 'utf8').trim() : null;
+    return {
+      present: true,
+      percent: Number.isFinite(percentRaw) ? Math.max(0, Math.min(100, percentRaw)) : null,
+      status,
+      source: 'linux-sysfs',
+    };
+  } catch {
+    return { present: false, percent: null, status: null, source: 'none' };
+  }
+}
+
 export function getSystemMetricsSnapshot(): SystemMetricsSnapshot {
   const cpus = os.cpus();
   const cpuUsage = readCpuUsagePercent();
@@ -199,7 +243,6 @@ export function getSystemMetricsSnapshot(): SystemMetricsSnapshot {
 
   const load = os.loadavg();
   const storage = readDiskStats(WORKSPACE_ROOT);
-  const procs = getLiveProcesses(200);
 
   return {
     timestamp: new Date().toISOString(),
@@ -228,7 +271,8 @@ export function getSystemMetricsSnapshot(): SystemMetricsSnapshot {
       pressure,
     },
     storage,
-    processCount: procs.length,
+    processCount: countActiveProcessesFast(),
+    battery: readHostPowerSupply(),
     networkInterfaces: getNetworkInterfaces(),
   };
 }
@@ -382,6 +426,22 @@ export function scanCleanupCandidates(): CleanupPreviewResponse {
   };
 }
 
+let cachedCleanupSnapshot: { data: CleanupPreviewResponse; expiresAt: number } | null = null;
+
+export function getCachedCleanupPreview(ttlMs = 60_000): CleanupPreviewResponse {
+  const now = Date.now();
+  if (cachedCleanupSnapshot && cachedCleanupSnapshot.expiresAt > now) {
+    return cachedCleanupSnapshot.data;
+  }
+  const fresh = scanCleanupCandidates();
+  cachedCleanupSnapshot = { data: fresh, expiresAt: now + ttlMs };
+  return fresh;
+}
+
+export function invalidateCleanupCache(): void {
+  cachedCleanupSnapshot = null;
+}
+
 // Explicit static allowlist mapping candidate IDs to strictly confined paths
 const ALLOWLISTED_CLEANUP_TARGETS: Record<string, { dir: string; baseBoundary: string }> = {
   'mindsparq-temp-cache': {
@@ -434,12 +494,40 @@ export function executeAllowlistedCleanup(
       continue;
     }
 
-    const before = measureDirSafe(resolvedTarget, 5000);
-    const entries = fs.readdirSync(resolvedTarget);
+    // Symlink & canonical realpath verification to guard against traversal or symlink swaps
+    const targetStat = fs.lstatSync(resolvedTarget);
+    if (targetStat.isSymbolicLink() || !targetStat.isDirectory()) {
+      blocked.push({
+        id,
+        reason: 'Blocked: target is a symbolic link or not a regular directory.',
+      });
+      continue;
+    }
+
+    const canonicalBase = fs.realpathSync(resolvedBase);
+    const canonicalTarget = fs.realpathSync(resolvedTarget);
+    if (!canonicalTarget.startsWith(canonicalBase + path.sep)) {
+      blocked.push({
+        id,
+        reason: 'Canonical path boundary verification failed.',
+      });
+      continue;
+    }
+
+    const before = measureDirSafe(canonicalTarget, 5000);
+    const entries = fs.readdirSync(canonicalTarget);
     for (const entry of entries) {
-      const childPath = path.resolve(resolvedTarget, entry);
-      if (!childPath.startsWith(resolvedTarget + path.sep)) continue;
-      fs.rmSync(childPath, { recursive: true, force: true });
+      const childPath = path.resolve(canonicalTarget, entry);
+      if (!childPath.startsWith(canonicalTarget + path.sep)) continue;
+      try {
+        const childStat = fs.lstatSync(childPath);
+        if (childStat.isSymbolicLink()) continue;
+        const canonicalChild = fs.realpathSync(childPath);
+        if (!canonicalChild.startsWith(canonicalTarget + path.sep)) continue;
+        fs.rmSync(canonicalChild, { recursive: true, force: true });
+      } catch {
+        // Ignore vanished entries during cleanup
+      }
     }
 
     totalReclaimedBytes += before.sizeBytes;
@@ -450,6 +538,7 @@ export function executeAllowlistedCleanup(
     });
   }
 
+  invalidateCleanupCache();
   return { cleaned, blocked, totalReclaimedBytes };
 }
 

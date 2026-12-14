@@ -18,6 +18,7 @@ import {
   analyzeWorkspaceStorage,
   deriveSmartNotifications,
   executeAllowlistedCleanup,
+  getCachedCleanupPreview,
   getLiveProcesses,
   getSecurityPosture,
   getSystemMetricsSnapshot,
@@ -25,7 +26,85 @@ import {
   listWorkspacePackages,
   scanCleanupCandidates,
 } from './server/systemEngine.ts';
-import type { AppSettings } from './src/shared/types.ts';
+import { DEFAULT_SETTINGS } from './src/shared/registry.ts';
+import type { AppSettings, PowerProfile } from './src/shared/types.ts';
+
+function csvEscapeCell(value: unknown): string {
+  const str = String(value ?? '');
+  // Neutralize CSV formula injection (=, +, -, @, tab, CR)
+  const neutralized = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  if (/[",\r\n]/.test(neutralized)) {
+    return `"${neutralized.replace(/"/g, '""')}"`;
+  }
+  return neutralized;
+}
+
+function validateSettingsPayload(raw: unknown): AppSettings | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  const theme = obj.theme === 'dark' ? 'dark' : obj.theme === 'light' ? 'light' : null;
+  const pollingIntervalMs = Number(obj.pollingIntervalMs);
+  const reducedMotion = typeof obj.reducedMotion === 'boolean' ? obj.reducedMotion : null;
+  if (!theme || !Number.isFinite(pollingIntervalMs) || reducedMotion === null) return null;
+
+  const clampedPolling = Math.max(1500, Math.min(60000, Math.round(pollingIntervalMs)));
+
+  const fabRaw = (obj.fab && typeof obj.fab === 'object' ? obj.fab : {}) as Record<string, unknown>;
+  const shape = fabRaw.shape === 'rounded-square' ? 'rounded-square' : 'circle';
+  const rawOpacity = Number(fabRaw.opacity);
+  const opacity = Number.isFinite(rawOpacity) ? Math.max(0.35, Math.min(1, rawOpacity)) : 0.96;
+  const allowedShortcuts = new Set(['Alt+M', 'Ctrl+Shift+M', 'Alt+Space']);
+  const shortcut =
+    typeof fabRaw.shortcut === 'string' && allowedShortcuts.has(fabRaw.shortcut)
+      ? fabRaw.shortcut
+      : 'Alt+M';
+
+  let position: { x: number; y: number } | null = null;
+  if (fabRaw.position && typeof fabRaw.position === 'object') {
+    const p = fabRaw.position as Record<string, unknown>;
+    const x = Number(p.x);
+    const y = Number(p.y);
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      position = {
+        x: Math.max(0, Math.min(10000, Math.round(x))),
+        y: Math.max(0, Math.min(10000, Math.round(y))),
+      };
+    }
+  }
+
+  const powerRaw = (obj.power && typeof obj.power === 'object' ? obj.power : {}) as Record<string, unknown>;
+  const validProfiles = new Set<PowerProfile>(['power-saver', 'balanced', 'performance']);
+  const profile: PowerProfile =
+    typeof powerRaw.profile === 'string' && validProfiles.has(powerRaw.profile as PowerProfile)
+      ? (powerRaw.profile as PowerProfile)
+      : DEFAULT_SETTINGS.power.profile;
+
+  const prevPoll = Number(powerRaw.previousPollingMs);
+
+  return {
+    theme,
+    pollingIntervalMs: clampedPolling,
+    reducedMotion,
+    power: {
+      batterySaverEnabled: Boolean(powerRaw.batterySaverEnabled),
+      profile,
+      previousPollingMs: Number.isFinite(prevPoll)
+        ? Math.max(1500, Math.min(60000, Math.round(prevPoll)))
+        : DEFAULT_SETTINGS.power.previousPollingMs,
+      previousReducedMotion: Boolean(powerRaw.previousReducedMotion),
+    },
+    fab: {
+      visible: typeof fabRaw.visible === 'boolean' ? fabRaw.visible : true,
+      shape,
+      opacity,
+      alwaysOnTop: Boolean(fabRaw.alwaysOnTop),
+      autoHide: Boolean(fabRaw.autoHide),
+      startupLaunch: Boolean(fabRaw.startupLaunch),
+      shortcut,
+      position,
+    },
+  };
+}
 
 async function startServer() {
   const app = express();
@@ -33,7 +112,34 @@ async function startServer() {
 
   app.use(express.json({ limit: '1mb' }));
 
-  // Live telemetry + local SQLite history + derived alerts
+  // Same-origin / explicit UI header guard for state-mutating API endpoints
+  app.use('/api', (req, res, next) => {
+    if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') {
+      next();
+      return;
+    }
+    const requestedWith = req.get('x-requested-with');
+    const origin = req.get('origin');
+    const host = req.get('x-forwarded-host') || req.get('host');
+    if (requestedWith === 'MindSparQ-UI') {
+      next();
+      return;
+    }
+    if (origin && host) {
+      try {
+        const originHost = new URL(origin).host;
+        if (originHost === host) {
+          next();
+          return;
+        }
+      } catch {
+        // invalid origin header
+      }
+    }
+    res.status(403).json({ error: 'Cross-origin mutation blocked by MindSparQ security policy.' });
+  });
+
+  // Live telemetry + local SQLite history + derived alerts (decoupled from heavy filesystem scans)
   app.get('/api/system/metrics', (_req, res) => {
     try {
       const metrics = getSystemMetricsSnapshot();
@@ -43,11 +149,99 @@ async function startServer() {
         metrics.storage.usagePercent,
       );
       const history = listMetricsHistory(24);
-      const cleanup = scanCleanupCandidates();
+      const cleanup = getCachedCleanupPreview(60_000);
       const notifications = deriveSmartNotifications(metrics, cleanup);
       res.json({ metrics, history, notifications });
     } catch (error) {
       res.status(500).json({ error: error instanceof Error ? error.message : 'Metrics error' });
+    }
+  });
+
+  // Export formatted JSON or CSV system telemetry history + diagnostics/activity logs
+  app.get('/api/reports/export', (req, res) => {
+    try {
+      const format = req.query.format === 'csv' ? 'csv' : 'json';
+      const metrics = getSystemMetricsSnapshot();
+      const settings = getStoredSettings();
+      const history = listMetricsHistory(120);
+      const logs = listActivityLogs(200);
+      const generatedAt = new Date().toISOString();
+      const dateStamp = generatedAt.slice(0, 19).replace(/[:T]/g, '-');
+
+      insertActivityLog({
+        module: 'Diagnostics Export',
+        action: `Exported ${format.toUpperCase()} Report`,
+        target: `${history.length} telemetry samples, ${logs.length} logs`,
+        reclaimedBytes: 0,
+        status: 'success',
+        details: `Generated formatted ${format.toUpperCase()} telemetry & diagnostics bundle.`,
+      });
+
+      if (format === 'json') {
+        const payload = {
+          reportTitle: 'MindSparQ Universal Control Center — Telemetry & Diagnostics Report',
+          generatedAt,
+          powerProfile: settings.power.profile,
+          batterySaverEnabled: settings.power.batterySaverEnabled,
+          hostSnapshot: metrics,
+          telemetryHistory: history,
+          diagnosticsAndActivityLogs: logs,
+        };
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader(
+          'Content-Disposition',
+          `attachment; filename="mindsparq-diagnostics-${dateStamp}.json"`,
+        );
+        res.send(JSON.stringify(payload, null, 2));
+        return;
+      }
+
+      const lines: string[] = [];
+      lines.push('# MindSparQ Universal Control Center — Telemetry & Diagnostics Report');
+      lines.push(`Generated At,${csvEscapeCell(generatedAt)}`);
+      lines.push(`Hostname,${csvEscapeCell(metrics.hostname)}`);
+      lines.push(`Platform,${csvEscapeCell(`${metrics.platform} ${metrics.release} (${metrics.arch})`)}`);
+      lines.push(`Power Profile,${csvEscapeCell(settings.power.profile)}`);
+      lines.push(`Battery Saver,${csvEscapeCell(settings.power.batterySaverEnabled ? 'Enabled' : 'Disabled')}`);
+      lines.push('');
+      lines.push('SECTION,TELEMETRY_HISTORY');
+      lines.push('Timestamp,CPU_Percent,RAM_Percent,Disk_Percent');
+      for (const sample of history) {
+        lines.push(
+          [
+            csvEscapeCell(sample.timestamp),
+            csvEscapeCell(sample.cpuPercent),
+            csvEscapeCell(sample.ramPercent),
+            csvEscapeCell(sample.diskPercent),
+          ].join(','),
+        );
+      }
+      lines.push('');
+      lines.push('SECTION,DIAGNOSTICS_AND_ACTIVITY_LOGS');
+      lines.push('ID,Timestamp,Module,Action,Target,Status,Reclaimed_Bytes,Details');
+      for (const log of logs) {
+        lines.push(
+          [
+            csvEscapeCell(log.id),
+            csvEscapeCell(log.timestamp),
+            csvEscapeCell(log.module),
+            csvEscapeCell(log.action),
+            csvEscapeCell(log.target),
+            csvEscapeCell(log.status),
+            csvEscapeCell(log.reclaimedBytes),
+            csvEscapeCell(log.details),
+          ].join(','),
+        );
+      }
+
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="mindsparq-diagnostics-${dateStamp}.csv"`,
+      );
+      res.send(lines.join('\n'));
+    } catch (error) {
+      res.status(500).json({ error: error instanceof Error ? error.message : 'Report export failed' });
     }
   });
 
@@ -179,12 +373,12 @@ async function startServer() {
 
   app.put('/api/settings', (req, res) => {
     try {
-      const next = req.body as AppSettings;
-      if (!next || typeof next !== 'object' || !next.fab) {
-        res.status(400).json({ error: 'Invalid settings payload.' });
+      const validated = validateSettingsPayload(req.body);
+      if (!validated) {
+        res.status(400).json({ error: 'Invalid settings schema or out-of-range parameters.' });
         return;
       }
-      const saved = saveStoredSettings(next);
+      const saved = saveStoredSettings(validated);
       res.json({ settings: saved });
     } catch (error) {
       res.status(500).json({ error: error instanceof Error ? error.message : 'Settings save error' });

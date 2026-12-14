@@ -8,6 +8,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
+import { ExportReportMenu } from '../components/ExportReportMenu.tsx';
 import { api } from '../lib/api.ts';
 import { formatBytes, formatDateTime } from '../lib/format.ts';
 import type {
@@ -364,14 +365,17 @@ export function CleanerModule() {
 
       {/* Layer 5 Activity History Log */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-slate-500" />
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
               Layer 5 Activity & Audit History (SQLite)
             </h2>
           </div>
-          <span className="font-mono text-xs text-slate-400">{logs.length} recent records</span>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-slate-400">{logs.length} recent records</span>
+            <ExportReportMenu compact />
+          </div>
         </div>
 
         {logs.length === 0 ? (

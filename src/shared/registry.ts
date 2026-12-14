@@ -113,10 +113,56 @@ export const NAV_MODULES: NavModuleMeta[] = [
   },
 ];
 
+export interface PowerProfileMeta {
+  id: 'power-saver' | 'balanced' | 'performance';
+  label: string;
+  shortLabel: string;
+  pollingIntervalMs: number;
+  runtimeMultiplier: number;
+  estimatedBaselineHours: number;
+  description: string;
+}
+
+export const POWER_PROFILES: PowerProfileMeta[] = [
+  {
+    id: 'power-saver',
+    label: 'Battery Saver',
+    shortLabel: 'Saver',
+    pollingIntervalMs: 10000,
+    runtimeMultiplier: 1.28,
+    estimatedBaselineHours: 7.5,
+    description: '10s telemetry polling and reduced UI motion to minimize background CPU wakeups.',
+  },
+  {
+    id: 'balanced',
+    label: 'Balanced',
+    shortLabel: 'Balanced',
+    pollingIntervalMs: 3000,
+    runtimeMultiplier: 1.0,
+    estimatedBaselineHours: 5.8,
+    description: '3s telemetry polling with smooth transitions for everyday efficiency.',
+  },
+  {
+    id: 'performance',
+    label: 'Performance',
+    shortLabel: 'Perf',
+    pollingIntervalMs: 2000,
+    runtimeMultiplier: 0.82,
+    estimatedBaselineHours: 4.5,
+    description: '2s rapid telemetry sampling for real-time troubleshooting and load profiling.',
+  },
+];
+
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   pollingIntervalMs: 3000,
   reducedMotion: false,
+  power: {
+    batterySaverEnabled: false,
+    profile: 'balanced',
+    previousPollingMs: 3000,
+    previousReducedMotion: false,
+  },
   fab: {
     visible: true,
     shape: 'circle',
@@ -136,8 +182,9 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     windows: 'native-bridge',
     linux: 'live',
     macos: 'native-bridge',
-    android: 'native-bridge',
-    notes: 'Live interactive FAB in web runtime; dual-window transparent overlay via Tauri 2 on desktop.',
+    android: 'limited',
+    ios: 'restricted',
+    notes: 'Live FAB in web/desktop; Android requires overlay permission; iOS uses supported widgets/shortcuts.',
   },
   {
     feature: 'CPU & RAM Live Monitor',
@@ -146,6 +193,7 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     linux: 'live',
     macos: 'native-bridge',
     android: 'limited',
+    ios: 'limited',
     notes: 'Live Linux host telemetry via Node os & /proc; Rust sysinfo crate for desktop builds.',
   },
   {
@@ -154,8 +202,9 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     windows: 'native-bridge',
     linux: 'live',
     macos: 'native-bridge',
-    android: 'limited',
-    notes: 'Read-only /proc inspection active in container; privileged termination requires OS elevation.',
+    android: 'restricted',
+    ios: 'restricted',
+    notes: 'Read-only /proc inspection active on Linux; mobile OS sandboxes restrict cross-app process control.',
   },
   {
     feature: 'Storage & Duplicate Analyzer',
@@ -163,8 +212,9 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     windows: 'native-bridge',
     linux: 'live',
     macos: 'native-bridge',
-    android: 'native-bridge',
-    notes: 'Live fs.statfs + SHA-256 duplicate scanning on allowed directories; full-disk indexing in Rust.',
+    android: 'limited',
+    ios: 'restricted',
+    notes: 'Live fs.statfs + SHA-256 duplicate scanning on allowed directories; mobile scoped to user-selected folders.',
   },
   {
     feature: '5-Layer Safe Cleaner',
@@ -172,8 +222,9 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     windows: 'native-bridge',
     linux: 'live',
     macos: 'native-bridge',
-    android: 'limited',
-    notes: 'Read-only scan, risk scoring, preview, and allowlisted cache cleanup active; OS caches via native adapter.',
+    android: 'restricted',
+    ios: 'restricted',
+    notes: 'Read-only scan, symlink-safe allowlisted cleanup, and SQLite audit active; mobile OS blocks global cache wipes.',
   },
   {
     feature: 'Unified Package Manager',
@@ -182,6 +233,7 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     linux: 'native-bridge',
     macos: 'native-bridge',
     android: 'limited',
+    ios: 'restricted',
     notes: 'Contracts defined for WinGet, APT/DNF/Flatpak, Homebrew, and Android PackageManager/ADB.',
   },
   {
@@ -190,7 +242,8 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     windows: 'native-bridge',
     linux: 'native-bridge',
     macos: 'native-bridge',
-    android: 'limited',
+    android: 'restricted',
+    ios: 'restricted',
     notes: 'Requires systemd / Windows Registry / LaunchAgents permissions in native Tauri runtime.',
   },
   {
@@ -200,16 +253,18 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     linux: 'live',
     macos: 'live',
     android: 'native-bridge',
-    notes: 'Browser MediaDevices display capture & annotation active; native global hotkey capture in Tauri.',
+    ios: 'limited',
+    notes: 'Browser display capture & WebM recording active; iOS uses ReplayKit where permitted.',
   },
   {
-    feature: 'Battery & Power Status',
+    feature: 'Battery & Power Profiles',
     moduleId: 'hardware',
     windows: 'native-bridge',
-    linux: 'limited',
+    linux: 'live',
     macos: 'native-bridge',
     android: 'native-bridge',
-    notes: 'Uses browser Battery API where exposed and /sys/class/power_supply on Linux laptops.',
+    ios: 'limited',
+    notes: 'Live power-profile polling throttling + client Battery API & Linux sysfs sensor reader.',
   },
   {
     feature: 'Security & Antivirus Bridge',
@@ -218,6 +273,7 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     linux: 'live',
     macos: 'native-bridge',
     android: 'limited',
+    ios: 'limited',
     notes: 'Runtime workspace security & network audit active; Windows Defender / UFW status via native adapter.',
   },
   {
@@ -227,6 +283,7 @@ export const PLATFORM_CAPABILITIES: PlatformCapabilityRow[] = [
     linux: 'live',
     macos: 'live',
     android: 'live',
+    ios: 'live',
     notes: 'Server-side Gemini Decision 1 calibrated scoring and Gemini 4 Carbon high-thinking diagnosis.',
   },
 ];

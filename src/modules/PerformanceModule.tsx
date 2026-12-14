@@ -9,6 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Info, RefreshCw, Search, Shield } from 'lucide-react';
+import { ExportReportMenu } from '../components/ExportReportMenu.tsx';
 import { api } from '../lib/api.ts';
 import { formatBytes, formatTimeShort } from '../lib/format.ts';
 import type { ProcessInfo, SystemMetricsSnapshot } from '../shared/types.ts';
@@ -68,15 +69,18 @@ export function PerformanceModule({ metrics, history }: PerformanceModuleProps) 
             Performance & Process Manager
           </h1>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadProcesses()}
-          disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          Refresh Process Table
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <ExportReportMenu />
+          <button
+            type="button"
+            onClick={() => void loadProcesses()}
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Refresh Process Table
+          </button>
+        </div>
       </div>
 
       {/* Live Load Averages & Chart */}

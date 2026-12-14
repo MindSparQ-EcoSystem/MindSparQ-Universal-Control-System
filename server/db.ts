@@ -59,6 +59,10 @@ export function getStoredSettings(): AppSettings {
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
+      power: {
+        ...DEFAULT_SETTINGS.power,
+        ...(parsed.power ?? {}),
+      },
       fab: {
         ...DEFAULT_SETTINGS.fab,
         ...(parsed.fab ?? {}),
@@ -78,8 +82,17 @@ export function saveStoredSettings(next: AppSettings): AppSettings {
   return next;
 }
 
+function sanitizeLogText(text: string): string {
+  return text
+    .replace(/(api[_-]?key|token|secret|password)\s*[:=]\s*\S+/gi, '$1=[REDACTED]')
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED_KEY]')
+    .slice(0, 500);
+}
+
 export function insertActivityLog(entry: Omit<ActivityLogEntry, 'id' | 'timestamp'>): ActivityLogEntry {
   const timestamp = new Date().toISOString();
+  const safeTarget = sanitizeLogText(entry.target);
+  const safeDetails = sanitizeLogText(entry.details);
   const stmt = db.prepare(
     'INSERT INTO activity_logs (timestamp, module, action, target, reclaimed_bytes, status, details) VALUES (?, ?, ?, ?, ?, ?, ?)',
   );
@@ -87,15 +100,17 @@ export function insertActivityLog(entry: Omit<ActivityLogEntry, 'id' | 'timestam
     timestamp,
     entry.module,
     entry.action,
-    entry.target,
+    safeTarget,
     entry.reclaimedBytes,
     entry.status,
-    entry.details,
+    safeDetails,
   );
   return {
     id: Number(result.lastInsertRowid),
     timestamp,
     ...entry,
+    target: safeTarget,
+    details: safeDetails,
   };
 }
 

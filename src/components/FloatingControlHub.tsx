@@ -10,6 +10,7 @@ import {
   EyeOff,
   FileCode2,
   HardDrive,
+  Leaf,
   Lock,
   Maximize2,
   Package,
@@ -26,13 +27,25 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import type { FabSettings, NavModuleId, SystemMetricsSnapshot } from '../shared/types.ts';
+import type { BatteryRuntimeView } from '../lib/useBatteryStatus.ts';
+import { POWER_PROFILES } from '../shared/registry.ts';
+import type {
+  FabSettings,
+  NavModuleId,
+  PowerProfile,
+  PowerSettings,
+  SystemMetricsSnapshot,
+} from '../shared/types.ts';
 import { BrandMark } from './BrandMark.tsx';
 
 interface FloatingControlHubProps {
   metrics: SystemMetricsSnapshot | null;
   fabSettings: FabSettings;
+  powerSettings: PowerSettings;
+  batteryStatus: BatteryRuntimeView;
   reducedMotion: boolean;
+  onToggleBatterySaver: () => void;
+  onSelectPowerProfile: (profile: PowerProfile) => void;
   onNavigate: (moduleId: NavModuleId, subTool?: string) => void;
   onUpdateFab: (patch: Partial<FabSettings>) => void;
   onOpenDashboard: () => void;
@@ -74,7 +87,11 @@ const MARGIN = 24;
 export function FloatingControlHub({
   metrics,
   fabSettings,
+  powerSettings,
+  batteryStatus,
   reducedMotion,
+  onToggleBatterySaver,
+  onSelectPowerProfile,
   onNavigate,
   onUpdateFab,
   onOpenDashboard,
@@ -462,6 +479,49 @@ export function FloatingControlHub({
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Compact Battery Saver & Power Profile Control */}
+            <div className="border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={powerSettings.batterySaverEnabled}
+                  onClick={onToggleBatterySaver}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                    powerSettings.batterySaverEnabled
+                      ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  }`}
+                >
+                  <Leaf className="h-3 w-3" />
+                  <span>{powerSettings.batterySaverEnabled ? 'Saver On' : 'Battery Saver'}</span>
+                </button>
+                <span className="truncate font-mono text-[11px] font-medium tabular-nums text-slate-600 dark:text-slate-300">
+                  {batteryStatus.remainingLabel}
+                </span>
+              </div>
+
+              <div className="mt-2 grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800/80">
+                {POWER_PROFILES.map((prof) => {
+                  const active = powerSettings.profile === prof.id;
+                  return (
+                    <button
+                      key={prof.id}
+                      type="button"
+                      onClick={() => onSelectPowerProfile(prof.id)}
+                      className={`rounded-md py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
+                        active
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-slate-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                      }`}
+                    >
+                      {prof.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Search + Mode Tabs */}

@@ -519,6 +519,8 @@ function renderSupportText(support: CapabilitySupport) {
       return <span className="font-medium text-blue-600 dark:text-blue-400">Tauri / Native</span>;
     case 'limited':
       return <span className="text-amber-600 dark:text-amber-400">OS-Limited</span>;
+    case 'restricted':
+      return <span className="text-red-600/80 dark:text-red-400">OS-Restricted</span>;
     case 'planned':
       return <span className="text-slate-400">Planned</span>;
   }
@@ -537,7 +539,7 @@ export function DevicesRoadmapModule() {
       </div>
 
       {/* Platform Architecture Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {[
           {
             name: 'Linux (Primary Host)',
@@ -562,6 +564,12 @@ export function DevicesRoadmapModule() {
             stack: 'Kotlin + Jetpack Compose + ADB / Opt-in Shizuku',
             icon: Smartphone,
             status: 'Phase C Companion',
+          },
+          {
+            name: 'iOS Companion',
+            stack: 'SwiftUI + App Sandbox APIs / Widgets / Cloud Sync',
+            icon: Smartphone,
+            status: 'Sandbox-Scoped',
           },
         ].map((p) => {
           const Icon = p.icon;
@@ -599,6 +607,7 @@ export function DevicesRoadmapModule() {
                 <th className="px-4 py-3 font-medium">Windows</th>
                 <th className="px-4 py-3 font-medium">macOS</th>
                 <th className="px-4 py-3 font-medium">Android</th>
+                <th className="px-4 py-3 font-medium">iOS</th>
                 <th className="px-4 py-3 font-medium">Implementation Notes</th>
               </tr>
             </thead>
@@ -612,6 +621,7 @@ export function DevicesRoadmapModule() {
                   <td className="px-4 py-3 whitespace-nowrap">{renderSupportText(row.windows)}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{renderSupportText(row.macos)}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{renderSupportText(row.android)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap">{renderSupportText(row.ios)}</td>
                   <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{row.notes}</td>
                 </tr>
               ))}

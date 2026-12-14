@@ -16,7 +16,11 @@ import type {
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'MindSparQ-UI',
+      ...(init?.headers ?? {}),
+    },
     ...init,
   });
   const data = (await res.json().catch(() => ({}))) as T & { error?: string };
@@ -24,6 +28,32 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   return data;
+}
+
+export async function downloadDiagnosticsReport(
+  format: 'json' | 'csv',
+): Promise<{ filename: string; bytes: number }> {
+  const res = await fetch(`/api/reports/export?format=${format}`, {
+    method: 'GET',
+    headers: { 'X-Requested-With': 'MindSparQ-UI' },
+  });
+  if (!res.ok) {
+    const err = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || `Export failed (${res.status})`);
+  }
+  const blob = await res.blob();
+  const disposition = res.headers.get('content-disposition') ?? '';
+  const match = disposition.match(/filename="([^"]+)"/);
+  const filename = match?.[1] || `mindsparq-diagnostics.${format}`;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  return { filename, bytes: blob.size };
 }
 
 export const api = {

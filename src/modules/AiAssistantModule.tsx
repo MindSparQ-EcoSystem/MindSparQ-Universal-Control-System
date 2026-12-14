@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { ExportReportMenu } from '../components/ExportReportMenu.tsx';
 import { api } from '../lib/api.ts';
 import type {
   AiDiagnosisResponse,
@@ -79,13 +80,16 @@ export function AiAssistantModule({ metrics, onNavigate }: AiAssistantModuleProp
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 pb-5 dark:border-slate-800">
-        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          Server-Side Gemini Intelligence · Gemini 4 Carbon High Thinking · Gemini Decision 1 Calibrated Triage
-        </p>
-        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          AI System Diagnostics & Risk Triage
-        </h1>
+      <div className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
+        <div>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            Server-Side Gemini Intelligence · Gemini 4 Carbon High Thinking · Gemini Decision 1 Calibrated Triage
+          </p>
+          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            AI System Diagnostics & Risk Triage
+          </h1>
+        </div>
+        <ExportReportMenu />
       </div>
 
       {/* Policy Guardrail Notice */}

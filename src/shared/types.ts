@@ -12,11 +12,20 @@ export type NavModuleId =
   | 'devices'
   | 'settings';
 
-export type PlatformId = 'linux' | 'windows' | 'macos' | 'android';
+export type PlatformId = 'linux' | 'windows' | 'macos' | 'android' | 'ios';
 
-export type CapabilitySupport = 'live' | 'native-bridge' | 'limited' | 'planned';
+export type CapabilitySupport = 'live' | 'native-bridge' | 'limited' | 'restricted' | 'planned';
+
+export type PowerProfile = 'power-saver' | 'balanced' | 'performance';
 
 export type RiskLevel = 'low' | 'medium' | 'high' | 'critical';
+
+export interface HostBatteryInfo {
+  present: boolean;
+  percent: number | null;
+  status: string | null;
+  source: 'linux-sysfs' | 'none';
+}
 
 export interface NetworkInterfaceSummary {
   name: string;
@@ -56,6 +65,7 @@ export interface SystemMetricsSnapshot {
     usagePercent: number;
   };
   processCount: number;
+  battery: HostBatteryInfo;
   networkInterfaces: NetworkInterfaceSummary[];
 }
 
@@ -183,10 +193,18 @@ export interface FabSettings {
   position: { x: number; y: number } | null;
 }
 
+export interface PowerSettings {
+  batterySaverEnabled: boolean;
+  profile: PowerProfile;
+  previousPollingMs: number;
+  previousReducedMotion: boolean;
+}
+
 export interface AppSettings {
   theme: 'light' | 'dark';
   pollingIntervalMs: number;
   reducedMotion: boolean;
+  power: PowerSettings;
   fab: FabSettings;
 }
 
@@ -259,6 +277,7 @@ export interface PlatformCapabilityRow {
   linux: CapabilitySupport;
   macos: CapabilitySupport;
   android: CapabilitySupport;
+  ios: CapabilitySupport;
   notes: string;
 }
 

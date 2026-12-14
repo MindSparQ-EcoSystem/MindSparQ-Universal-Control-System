@@ -1,0 +1,1400 @@
+# **MindSparQ Universal Control System — Project Audit & Upgrade Blueprint**
+
+**Project:** [MindSparQ-Universal-Control-System](https://github.com/MindSparQ-EcoSystem/MindSparQ-Universal-Control-System?utm_source=chatgpt.com)
+
+मेरो मुख्य सिफारिस: यसलाई सामान्य Device Controller मात्र नबनाएर **Universal Cross-Platform Control & Automation Platform** बनाउनुहोस्।
+
+यसको लक्ष्य Windows, Linux, macOS, Android, iOS र Web बाट एउटै unified interface प्रयोग गरेर devices, applications, system settings, connected services र automation workflows नियन्त्रण गर्न सक्ने बनाउनु हुनुपर्छ।
+
+## **1. प्रारम्भिक Repository Audit**
+
+
+
+Repository found
+
+Source inspection incomplete
+
+
+
+GitHub repository खोजीबाट निम्न कुरा पुष्टि भएका छन्:
+
+| विवरण                 | परिणाम                             |
+| --------------------- | ---------------------------------- |
+| Repository            | MindSparQ-Universal-Control-System |
+| Visibility            | Public                             |
+| Default branch        | `main`                             |
+| Repository size       | 0 KB reported                      |
+| README.md             | उपलब्ध छैन (404)                   |
+| Source implementation | पुष्टि हुन बाँकी                   |
+
+**महत्त्वपूर्ण:** अहिले उपलब्ध GitHub repository metadata अनुसार repository खाली देखिएको छ। त्यसैले वास्तविक source code, UI, architecture, functions वा security implementation परीक्षण नगरी त्यसलाई राम्रो वा खराब भनेर दाबी गर्नु उचित हुँदैन।
+
+यसकारण तलको rating लाई हाल उपलब्ध repository readiness को मूल्याङ्कन र implementation blueprint लाई प्रस्तावित product architecture को रूपमा बुझ्नुहोस्।
+
+## **2. वास्तविक Project Architecture Audit**
+
+थप रूपमा commit history र पछिल्लो implementation diff परीक्षण गर्दा एउटा महत्त्वपूर्ण कुरा भेटियो: repository पूर्ण रूपमा खाली होइन। पछिल्लो commit मा ठूलो React/TypeScript implementation छ। प्रारम्भिक repository size र README परिणामभन्दा commit data बढी विस्तृत छ।
+
+Audited commit: 9573e20 · 14 December 2026
+
+### **अहिलेको technology stack**
+
+| Layer            | प्रयोग भएको technology       |
+| ---------------- | ---------------------------- |
+| Frontend         | React 19 + TypeScript        |
+| Build            | Vite 8                       |
+| Styling          | Tailwind CSS 4               |
+| Animation        | Motion                       |
+| Icons            | Lucide React                 |
+| Charts           | Recharts                     |
+| Backend          | Node.js + Express            |
+| Database         | SQLite (`node:sqlite`)       |
+| AI               | Google Gemini SDK            |
+| Local metrics    | Node OS APIs + Linux `/proc` |
+| Storage analysis | Node filesystem + SHA-256    |
+
+### **Project मा भेटिएका मुख्य modules**
+
+**12 Core Modules**
+
+Implemented UI structure
+
+Overview & Boost
+
+System Cleaner
+
+App Manager
+
+Performance Monitor
+
+Storage Analyzer
+
+Security & Privacy
+
+Hardware & Power
+
+Daily Toolbox
+
+Developer Mode
+
+AI Diagnostics
+
+Platform Roadmap
+
+Settings & FAB
+
+यी module हरूको UI तथा code structure छन्। सबै OS मा native functionality कार्यान्वयन भइसकेको प्रमाण भने होइन।
+
+### **3. सकारात्मक पक्ष (Positive Points)**
+
+**1. Floating Control Hub — उत्कृष्ट product concept**
+
+- Draggable FAB.
+- Single click, double click र right-click interaction.
+- Keyboard shortcut.
+- Context menu.
+- Compact control popup.
+- Light/Dark theme.
+- Reduced-motion support.
+- Position persistence.
+
+यो यसको सबैभन्दा बलियो differentiator हुन सक्छ।
+
+**2. Safety-oriented Cleaner**
+
+यसमा पाँच तहको cleaning concept छ:
+
+- Read-only scanning.
+- Risk classification.
+- Cleanup preview.
+- Allowlist-based deletion.
+- Activity audit.
+
+Source code, `.git` र local database जस्ता महत्त्वपूर्ण data लाई सुरक्षित राख्ने प्रयास गरिएको छ।
+
+**3. वास्तविक Linux telemetry**
+
+`/proc`, Node OS APIs र filesystem प्रयोग गरेर:
+
+- CPU usage.
+- RAM usage.
+- Process information.
+- Disk usage.
+- Network interfaces.
+- Developer cache sizes.
+
+जस्ता वास्तविक metrics निकाल्ने implementation छ।
+
+**4. AI Integration**
+
+Gemini लाई केवल chatbot नबनाएर system diagnostics र risk classification का लागि प्रयोग गर्ने concept राम्रो छ।
+
+**5. Developer-focused optimization**
+
+Flutter, Gradle, npm, Python, Rust र Docker cache analysis समावेश गर्ने सोच निकै उपयोगी छ। विशेष गरी development गर्ने प्रयोगकर्ताका लागि।
+
+**6. Centralized capability registry**
+
+`src/shared/types.ts` र `src/shared/registry.ts` मा common types र platform capability matrix छुट्याइएको छ। भविष्यमा OS-specific adapters थप्न यो राम्रो आधार हो।
+
+## **4. नकारात्मक पक्ष र Critical Defects**
+
+
+
+Priority: High
+
+&#x20;यी सुधार नगरी यसलाई पूर्ण Universal Control System भन्न मिल्दैन।
+
+
+
+### **A. Cross-platform functionality वास्तविक रूपमा पूर्ण छैन**
+
+सबैभन्दा ठूलो कमजोरी यही हो।
+
+हालको implementation मा:
+
+- Linux telemetry वास्तविक छ।
+- Windows का लागि native bridge आवश्यक छ।
+- macOS का लागि native bridge आवश्यक छ।
+- Android का लागि native companion आवश्यक छ।
+- iOS को implementation नै capability matrix मा छैन।
+
+अर्थात् Windows, macOS र Android का धेरै सुविधाहरू अहिले interface/contract स्तरमा छन्।
+
+### **B. Web architecture र Native architecture बीच समस्या**
+
+हालको backend मा Node.js, Express र `node:sqlite` प्रयोग भएको छ।
+
+यसको अर्थ:
+
+- सामान्य web browser ले स्थानीय OS को पूर्ण नियन्त्रण गर्न सक्दैन।
+- Cloud Run मा deploy भएको backend ले प्रयोगकर्ताको वास्तविक PC को `/proc` पढ्न सक्दैन।
+- Browser बाट खुल्ने FAB वास्तविक desktop always-on-top floating window होइन।
+- Native OS commands का लागि छुट्टै trusted local agent चाहिन्छ।
+
+**मेरो सिफारिस:** Google AI Studio को web prototype लाई native desktop engine सँग स्पष्ट रूपमा छुट्याउनुहोस्।
+
+### **C. Security सुधार आवश्यक छ**
+
+Code inspection बाट देखिएका जोखिम:
+
+1. Express server `0.0.0.0` मा bind हुन्छ।
+2. API endpoints मा authentication/authorization layer देखिँदैन।
+3. Cleanup POST endpoint मा explicit confirmation छ, तर request origin/CSRF सुरक्षा र user authorization थप परीक्षण आवश्यक छ।
+4. Cleanup path validation मा symbolic-link तथा filesystem race-condition विरुद्ध थप सुरक्षा चाहिन्छ।
+5. Activity logs मा संवेदनशील system details राख्ने नीति परिभाषित छैन।
+6. Settings endpoint मा पूर्ण schema validation आवश्यक छ।
+7. Gemini output लाई UI मा प्रयोग गर्नुअघि strict validation चाहिन्छ।
+
+বিশेषगरी local agent लाई network मा अनावश्यक रूपमा expose गर्नु हुँदैन।
+
+### **D. Cleaner मा सीमितता**
+
+अहिलेको Cleaner मुख्यतः:
+
+- MindSparQ temporary cache.
+- Vite cache.
+- `dist/` build output.
+
+मा केन्द्रित छ।
+
+यसले वास्तविक Windows Temp, Linux system cache, macOS application cache, Android application storage र browser-specific cleanup को पूर्ण समर्थन गर्दैन।
+
+### **E. Database र Deployment**
+
+- SQLite लाई एउटै shared user database जस्तो बनाइएको छ।
+- `.data/mindsparq.db` repository commit मा देखिन्छ; यसमा user data छ कि छैन भनेर जाँच गर्नुपर्छ।
+- `.env` secrets Git मा कहिल्यै राख्नु हुँदैन।
+- `package.json` मा project name अझै `react-example` छ।
+- `node:sqlite` प्रयोग भएकाले Tauri native runtime सँग database layer पुनः डिजाइन गर्नुपर्ने हुन्छ।
+
+### **F. Performance**
+
+- Metrics endpoint ले polling हुँदा process scan र cleanup scan पनि चलाउँछ।
+- प्रत्येक तीन सेकेन्डमा यी काम गर्दा कमजोर PC मा अनावश्यक CPU र disk I/O बढ्न सक्छ।
+- Storage duplicate detection लाई background job र incremental hashing मा लैजानुपर्छ।
+- सबै filesystem scans cancellable र resource-limited हुनुपर्छ।
+
+## **5. मेरो Rating**
+
+यो मेरो source-code र architecture आधारित engineering assessment हो, automated test report होइन।
+
+| मूल्याङ्कन क्षेत्र       | अंक / 10 |
+| ------------------------ | -------- |
+| Product Concept          | 9.0      |
+| UI/UX Architecture       | 8.0      |
+| Feature Planning         | 8.5      |
+| Code Organization        | 7.5      |
+| Linux Integration        | 7.0      |
+| AI Integration Design    | 7.0      |
+| Security & Privacy       | 5.5      |
+| Performance              | 6.0      |
+| Cross-platform Readiness | 4.0      |
+| Native Implementation    | 3.0      |
+
+Overall project assessment
+
+# **6.3/10**
+
+Promising prototype
+
+**मेरो निष्कर्ष:** Concept र frontend foundation राम्रो छ। तर वास्तविक universal device-control product बन्न native architecture, security र platform adapters मा ठूलो काम बाँकी छ।
+
+## **6. One of the Best बनाउन आवश्यक Architecture**
+
+मेरो प्रस्तावित नाम:
+
+**MindSparQ Universal Control — One Control Layer for Every Device**
+
+[Taskbar designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/a3VrdRQ-jnq5vUojoiQAu6d548QZgThoxh4qsJLLITgVPSr7g3lQm6XonS_kvaHggC0K2OX89JnXw0TayEnqzXEBeP90mk8l6E2weE3gqr5jJTJKULsduQIgUqFSRGleNG3_ik0tj0gqFysNMKrUR-of-5qqjwegJGj0r2fLA2Q?purpose=inline)
+
+[Managed UEM Services — JumpCloud & Jamf for Enterprise Endpoints | NetNXT](https://images.openai.com/static-rsc-4/X2ny_4y5wR8uIvu5GFmla3gXz8H5qhioybWXChzeEnLNVWLh4Bn_1MyMZ_iiq_OKUkXnAqGyVlFIvWGw5lwyiYlBHocHTju2LBiu70SqCOeRQ2LsBLKmBkdgXYmbaXCGm9eLshtNdNdG9Uj0_rGKHNxndweT-hE4Ex-5XTkmIRc?purpose=inline)
+
+[Windows 11 Linux style Command Palette Dock prototype in PowerToys | Windows Forum](https://images.openai.com/static-rsc-4/iFMRxbN365oNuyWN3cci8LFNZXcoqT0UqQqhsfiwzjgFWhufXn7c-kQIP0UgnlhFyr13P6nXVj5wxqX2kcFVyqxEYzrY602GRmqZQRoMzYidlaaZnXSYiVY3Fqv_NHnvFdDVIA7lVDfnWcxZnmiti3X_faN9XLZcaH_B8p_-OAE?purpose=inline)
+
+16
+
+### **6.1 Recommended Technology Stack**
+
+सबै platform मा एउटै UI राख्ने, तर OS-specific कामका लागि छुट्टाछुट्टै native engine राख्ने।
+
+## **MindSparQ Universal UI**
+
+React + TypeScript + Shared Design System
+
+**Desktop Engine**
+
+# **Rust**
+
+Tauri 2
+
+Windows · Linux · macOS
+
+**Mobile Engine**
+
+# **Kotlin**
+
+Jetpack Compose
+
+Android
+
+**Shared Capability & Permission Layer**
+
+Typed Contracts · Platform Adapters · Security Policies
+
+**Cloud Services + AI Intelligence**
+
+Gemini · Authentication · Optional Sync · Remote Device Management
+
+यो architecture किन?
+
+- React लाई UI को साझा आधार बनाउने।
+- Rust लाई desktop मा वास्तविक system operations का लागि प्रयोग गर्ने।
+- Kotlin लाई Android का native permissions र device APIs का लागि प्रयोग गर्ने।
+- iOS मा आवश्यक परे Swift native adapter थप्ने।
+- Cloud backend ले AI र synchronization गर्ने; प्रयोगकर्ताको PC को filesystem नियन्त्रण गर्ने होइन।
+
+Tauri 2 मा Linux, Windows, macOS, Android र iOS का लागि capability-based permission architecture उपलब्ध छ। यसको official plugin architecture ले Rust, Kotlin र Swift implementation जोड्न पनि दिन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://tauri.app\&sz=32)
+
+Tauri+1
+
+
+
+### **6.2 Platform Support Matrix**
+
+यो प्रस्तावित लक्ष्य हो, हालको उपलब्ध functionality होइन।
+
+| Feature          | Linux | Windows | macOS | Android    | iOS        |
+| ---------------- | ----- | ------- | ----- | ---------- | ---------- |
+| Dashboard        | Full  | Full    | Full  | Full       | Full       |
+| FAB              | Full  | Full    | Full  | Limited    | Limited    |
+| CPU/RAM          | Full  | Full    | Full  | Limited    | Limited    |
+| Process manager  | Full  | Full    | Full  | Restricted | Restricted |
+| Cleaner          | Full  | Full    | Full  | Restricted | Restricted |
+| App manager      | Full  | Full    | Full  | Limited    | Restricted |
+| Storage analyzer | Full  | Full    | Full  | Limited    | Restricted |
+| AI assistant     | Full  | Full    | Full  | Full       | Full       |
+| Device sync      | Full  | Full    | Full  | Full       | Full       |
+
+**ध्यान दिनुपर्ने कुरा:** iOS र Android मा desktop जस्तो unrestricted system cleaner, process killer वा antivirus functionality सम्भव हुन्छ भनेर वाचा गर्नु हुँदैन। OS sandbox र permission सीमालाई सम्मान गर्नुपर्छ।
+
+## **7. Complete Feature Expansion Plan**
+
+म यसलाई 18 वटा प्रमुख modules मा विस्तार गर्न सिफारिस गर्छु।
+
+**01 — Universal Dashboard**
+
+- Live device health.
+- CPU, RAM, GPU, storage.
+- Network and battery.
+- Device health score.
+- Alerts and history.
+
+**02 — Floating Control Hub**
+
+- Always-on-top FAB.
+- Drag and reposition.
+- Global keyboard shortcut.
+- Multi-monitor support.
+- Customizable quick actions.
+- Mini and expanded popup.
+
+**03 — Smart Performance Manager**
+
+- Process inspection.
+- Per-process CPU/RAM.
+- Resource usage history.
+- Startup management.
+- Background app analysis.
+- Safe process termination with confirmation.
+
+**04 — Advanced Cleaner**
+
+- Temporary file scanner.
+- Browser cache analyzer.
+- Application cache.
+- System log analysis.
+- Recycle Bin/Trash.
+- Developer cache cleaner.
+- Risk-based cleanup.
+
+**05 — Storage Intelligence**
+
+- Disk analyzer.
+- Duplicate detection.
+- Large file detection.
+- Similar image detection.
+- Folder treemap.
+- Storage history.
+
+**06 — Universal App Manager**
+
+- Installed applications.
+- Install/update/uninstall.
+- Batch operations.
+- Package source integration.
+- Application details.
+- Leftover file review.
+
+**07 — Startup & Services**
+
+- Startup applications.
+- System services.
+- Scheduled tasks.
+- Service dependency.
+- Enable/disable with authorization.
+
+**08 — Security & Privacy**
+
+- Security posture.
+- Firewall status.
+- Permission audit.
+- Network connections.
+- Privacy checks.
+- Suspicious activity alerts.
+- Security event history.
+
+**09 — Network Manager**
+
+- Wi-Fi information.
+- Network speed.
+- Connection monitoring.
+- Data usage.
+- DNS configuration.
+- Network diagnostics.
+
+**10 — Hardware & Power**
+
+- CPU/GPU details.
+- RAM details.
+- Battery health where available.
+- Temperature sensors.
+- Power modes.
+- Thermal alerts.
+
+**11 — Developer Toolkit**
+
+- Node/npm/pnpm cache.
+- Python/pip cache.
+- Flutter/Dart cache.
+- Gradle cache.
+- Rust/Cargo cache.
+- Docker storage.
+- IDE workspace analysis.
+
+**12 — Universal Toolbox**
+
+- Screenshot.
+- Screen recorder.
+- Clipboard manager.
+- QR generator.
+- File hashing.
+- JSON formatter.
+- Calculator.
+- Notes.
+
+**13 — AI System Intelligence**
+
+- AI diagnostics.
+- Root-cause analysis.
+- Smart optimization recommendations.
+- Natural-language system queries.
+- Safe action suggestions.
+- Before/after reports.
+
+**14 — Device Manager**
+
+- Connected device detection.
+- USB device information.
+- Android ADB integration.
+- Device pairing.
+- Device health.
+- Remote support with consent.
+
+**15 — Universal Search**
+
+- Applications.
+- System settings.
+- Files.
+- Tools.
+- Commands.
+- AI-powered search.
+
+**16 — Automation Center**
+
+- Scheduled tasks.
+- Smart triggers.
+- Battery-based actions.
+- Storage threshold alerts.
+- Custom workflows.
+- Automation history.
+
+**17 — Backup & Recovery**
+
+- Settings backup.
+- Configuration backup.
+- Restore points where supported.
+- Recovery reports.
+- Export/import.
+
+**18 — Cloud & Multi-device Sync**
+
+- Device registry.
+- Account management.
+- Settings synchronization.
+- Secure remote commands.
+- Device-to-device workflows.
+
+## **8. सबैभन्दा महत्त्वपूर्ण सुधार: Native Control Engine**
+
+यो प्रोजेक्टको सफलता यही भागमा निर्भर गर्छ।
+
+प्रत्येक operating system का लागि एउटै function contract हुनुपर्छ।
+
+उदाहरण:
+
+```
+interface SystemAdapter {
+  getSystemMetrics(): Promise<SystemMetrics>;
+  getProcesses(): Promise<ProcessInfo[]>;
+  getInstalledApps(): Promise<InstalledApp[]>;
+  scanStorage(): Promise<StorageReport>;
+  scanJunk(): Promise<CleanupPreview>;
+  executeCleanup(
+    ids: string[],
+    approval: UserApproval
+  ): Promise<CleanupResult>;
+  getSecurityStatus(): Promise<SecurityReport>;
+}
+```
+
+यसको implementation:
+
+```
+SystemAdapter
+     |
+     |-- LinuxAdapter
+     |     |-- /proc
+     |     |-- systemd
+     |     |-- APT / Flatpak
+     |     |-- UFW
+     |
+     |-- WindowsAdapter
+     |     |-- Windows APIs
+     |     |-- WinGet
+     |     |-- Services
+     |     |-- Defender status
+     |
+     |-- macOSAdapter
+     |     |-- System APIs
+     |     |-- Homebrew
+     |     |-- LaunchAgents
+     |     |-- Privacy permissions
+     |
+     |-- AndroidAdapter
+     |     |-- Android APIs
+     |     |-- PackageManager
+     |     |-- Storage Access Framework
+     |     |-- ADB / Shizuku
+     |
+     |-- IOSAdapter
+           |-- App sandbox APIs
+           |-- Device information
+           |-- Files access
+           |-- Supported system integrations
+```
+
+एउटा platform मा कुनै function उपलब्ध छैन भने त्यसलाई fake data देखाएर काम गरेको जस्तो बनाउनु हुँदैन। `supported`, `partial`, `permission-required` र `unavailable` जस्ता वास्तविक capability status देखाउनुपर्छ।
+
+### **Security का अनिवार्य नियम**
+
+1. Default mode read-only.
+2. कुनै पनि destructive operation अघि preview.
+3. प्रत्येक action मा user confirmation.
+4. OS elevation केवल आवश्यक हुँदा.
+5. Arbitrary shell command execution निषेध.
+6. Strict path canonicalization र symlink protection.
+7. Local agent केवल loopback interface मा bind.
+8. Secure pairing र short-lived authorization tokens.
+9. प्रत्येक operation को audit log.
+10. AI ले आफैँ system command execute गर्न नपाउने.
+
+## **9. Google AI Studio मा Implementation गर्ने सही रणनीति**
+
+Google AI Studio Build mode मा GitHub बाट existing project import गर्न, React full-stack web app बनाउन र native Android का लागि Kotlin/Jetpack Compose project बनाउन सकिन्छ। त्यसैले अहिलेको repository बाट सुरु गर्न मिल्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://ai.google.dev\&sz=32)
+
+ai.google.dev
+
+
+
+**Recommended development sequence**
+
+1. **Import existing repository**
+
+   GitHub बाट MindSparQ Universal Control System import गर्नुहोस्।
+2. **Audit existing implementation**
+
+   पहिला current files, dependencies, working functions र defects बुझ्ने।
+3. **Refactor architecture**
+
+   Shared UI, native engine र cloud backend छुट्याउने।
+4. **Build complete desktop foundation**
+
+   सुरुमा Linux लाई वास्तविक reference platform बनाउने।
+5. **Expand desktop support**
+
+   Windows र macOS native adapters थप्ने।
+6. **Build Android companion**
+
+   Kotlin/Compose बाट native mobile functionality बनाउने।
+7. **Add iOS and cloud sync**
+
+   Supported iOS features र secure device connectivity थप्ने।
+8. **Test, package and release**
+
+   प्रत्येक OS मा वास्तविक testing गरेर installers तयार गर्ने।
+
+**मेरो विशेष सुझाव:** AI Studio मा एकैपटक 18 modules implement गर्न नभन्नुहोस्। पहिले architecture र current implementation सुधार्न लगाउनुहोस्। त्यसपछि प्रत्येक phase मा code generate, build, test र verify गर्न लगाउनुहोस्।
+
+## **10. Google AI Studio — Master Implementation Prompt**
+
+तलको prompt existing GitHub project import गरेपछि Google AI Studio Build mode मा दिनुहोस्।
+
+यसले AI लाई पहिले audit, त्यसपछि architecture redesign र चरणबद्ध implementation गर्न निर्देशन दिन्छ।
+
+# MINDSparQ UNIVERSAL CONTROL SYSTEM
+
+## Complete Cross-Platform Engineering & Implementation Master Plan
+
+You are acting as a Principal Software Architect, Senior Rust Engineer, Cross-Platform Desktop Developer, Android Engineer, Security Architect, UI/UX Designer, and QA Automation Engineer.
+
+Your responsibility is to transform the existing GitHub project into a production-grade universal device management and system control platform.
+
+GitHub Repository:\
+[https://github.com/MindSparQ-EcoSystem/MindSparQ-Universal-Control-System](https://github.com/MindSparQ-EcoSystem/MindSparQ-Universal-Control-System)
+
+Product Name:\
+MindSparQ Universal Control System
+
+Product Vision:\
+"One Control Layer. Every Device. Complete Intelligence."
+
+## 1. MOST IMPORTANT DEVELOPMENT RULE
+
+Do not create a new demo application.
+
+Do not replace working project functionality unnecessarily.
+
+First inspect the complete existing repository, including:
+
+- All source files.
+- Existing React components.
+- Backend routes.
+- SQLite database.
+- Floating Control Hub.
+- System telemetry.
+- Cleaner engine.
+- AI integration.
+- Shared interfaces.
+- Platform capability registry.
+- Dependencies and build configuration.
+
+Create a detailed audit report identifying:
+
+- Existing working functionality.
+- Incomplete functionality.
+- Mock functionality.
+- Architecture defects.
+- Security vulnerabilities.
+- Performance problems.
+- Cross-platform compatibility issues.
+- Missing tests.
+
+Preserve good existing code and refactor only where necessary.
+
+Never claim a feature is implemented until it has been tested on its target platform.
+
+## 2. TARGET PLATFORMS
+
+Design the architecture for:
+
+1. Windows 10 and 11.
+2. Linux (Ubuntu, Debian, Fedora and other compatible distributions).
+3. macOS (Intel and Apple Silicon).
+4. Android 8 and above, subject to API compatibility.
+5. iOS, subject to Apple's system permission restrictions.
+6. Web dashboard.
+
+The product must have one consistent design language and shared application contracts.
+
+However, native functionality must use the appropriate platform-specific APIs.
+
+## 3. REQUIRED TECHNOLOGY ARCHITECTURE
+
+Frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Lucide Icons.
+- Motion animations.
+- Recharts.
+
+Desktop:
+
+- Tauri 2.
+- Rust.
+- Native OS adapters.
+
+Android:
+
+- Kotlin.
+- Jetpack Compose.
+- Android native APIs.
+- ADB integration where authorized.
+- Shizuku integration as an optional advanced capability.
+
+iOS:
+
+- Swift and SwiftUI or a supported Tauri mobile implementation.
+- Strictly respect iOS sandbox limitations.
+
+Backend:
+
+- Node.js.
+- TypeScript.
+- Express or an appropriate API framework.
+- Firebase Authentication or equivalent secure authentication.
+- Optional Firestore synchronization.
+
+Database:
+
+- SQLite for local desktop persistence.
+- Android Room for Android.
+- Secure cloud storage for optional synchronization.
+
+AI:
+
+- Google Gemini API.
+- Server-side API key management.
+- Structured output validation.
+- AI diagnostic and recommendation engine.
+
+IMPORTANT:\
+The cloud backend must never pretend to be the user's local computer.
+
+Actual system monitoring and management must happen through the installed native application or an explicitly paired local agent.
+
+## 4. CORE ARCHITECTURE
+
+Create the following logical structure:
+
+apps/\
+web-console/\
+desktop/\
+android/\
+ios/
+
+packages/\
+shared-types/\
+design-system/\
+capability-registry/\
+security-policy/\
+api-contracts/
+
+crates/\
+system-core/\
+platform-linux/\
+platform-windows/\
+platform-macos/\
+safe-cleaner/\
+storage-engine/\
+telemetry-engine/\
+permission-engine/
+
+services/\
+cloud-api/\
+ai-engine/\
+device-sync/
+
+tests/\
+unit/\
+integration/\
+security/\
+performance/\
+platform/
+
+docs/\
+architecture/\
+security/\
+api/\
+implementation/\
+testing/
+
+Adapt this structure to the existing repository instead of blindly duplicating files.
+
+## 5. UNIVERSAL FLOATING CONTROL HUB
+
+This is the signature feature.
+
+Implement a genuinely native desktop floating control interface.
+
+Requirements:
+
+- Small floating circular or rounded-square button.
+- Default size approximately 52px.
+- Draggable.
+- Always on top.
+- Multi-monitor support.
+- Configurable position.
+- Adjustable opacity.
+- Auto-hide.
+- Startup launch.
+- Custom keyboard shortcuts.
+- Light and dark themes.
+- Accessibility.
+- Reduced motion.
+
+Interaction logic:
+
+Single click:\
+Open compact control menu.
+
+Double click:\
+Open complete dashboard.
+
+Right click:\
+Open contextual settings.
+
+Drag:\
+Move floating button.
+
+Hover:\
+Show lightweight status preview.
+
+Escape:\
+Close menu.
+
+Keyboard shortcut:\
+Toggle control hub.
+
+The desktop implementation must use native window management rather than a browser-only fixed-position element.
+
+Android must use a separate native interaction pattern and request overlay permission only when necessary.
+
+iOS must use supported native alternatives instead of promising unrestricted floating overlays.
+
+## 6. COMPLETE FUNCTIONAL MODULES
+
+Build the following modules with actual functionality.
+
+A. Universal Dashboard
+
+- CPU.
+- RAM.
+- GPU where supported.
+- Storage.
+- Battery.
+- Network.
+- System health.
+- Device alerts.
+- Historical charts.
+
+B. System Performance Manager
+
+- Live process inspection.
+- CPU and RAM per process.
+- Process details.
+- Background process identification.
+- Startup applications.
+- Services.
+- Safe process termination.
+- Resource usage history.
+
+C. Advanced Cleaner
+
+- Temporary files.
+- Application caches.
+- Browser caches.
+- System logs.
+- Recycle Bin/Trash.
+- Developer caches.
+- Old build artifacts.
+- Cleanup preview.
+- Risk classification.
+- Recovery information where feasible.
+
+D. Universal App Manager
+
+- Installed application inventory.
+- Install.
+- Update.
+- Uninstall.
+- Batch operations.
+- Package source management.
+- Application details.
+- Leftover file analysis.
+
+Platform integrations:\
+Windows: WinGet and supported Windows APIs.\
+Linux: APT, DNF, Pacman, Flatpak and Snap.\
+macOS: Homebrew and native application management.\
+Android: PackageManager and authorized integrations.
+
+E. Storage Intelligence
+
+- Disk analyzer.
+- Folder tree.
+- Largest files.
+- Duplicate detection.
+- Similar images.
+- Storage visualization.
+- Incremental scanning.
+
+F. Security & Privacy
+
+- Firewall status.
+- Security posture.
+- Network interface monitoring.
+- Permission inspection.
+- Privacy checks.
+- Suspicious activity alerts.
+- Audit logs.
+
+Do not market this module as a certified antivirus unless genuine malware detection and protection have been implemented and independently tested.
+
+G. Hardware & Power
+
+- Hardware information.
+- CPU architecture.
+- RAM.
+- GPU.
+- Battery.
+- Temperature sensors.
+- Power status.
+- Thermal warnings.
+
+H. Developer Toolkit
+
+- Node.js.
+- npm/pnpm.
+- Python/pip.
+- Flutter/Dart.
+- Gradle.
+- Rust/Cargo.
+- Docker.
+- IDE caches.
+- Build storage analyzer.
+
+I. Universal Toolbox
+
+- Screenshot.
+- Screen recording.
+- Calculator.
+- Clipboard.
+- QR generator.
+- File hash.
+- JSON formatter.
+- Notes.
+- File utilities.
+
+J. AI System Intelligence
+
+- Natural language diagnostics.
+- Root-cause analysis.
+- Performance recommendations.
+- Cleanup recommendations.
+- System health reports.
+- Before/after comparisons.
+- Multilingual responses.
+
+K. Device Manager
+
+- USB detection.
+- Connected Android devices.
+- Device pairing.
+- Device information.
+- Device health.
+- Authorized remote support.
+
+L. Universal Search
+
+- Apps.
+- Settings.
+- Files.
+- Commands.
+- Tools.
+- AI-powered search.
+
+M. Automation Center
+
+- Scheduled actions.
+- Conditional triggers.
+- Storage alerts.
+- Battery triggers.
+- Custom workflows.
+- Execution history.
+
+N. Backup & Recovery
+
+- Configuration backup.
+- Settings backup.
+- Restore.
+- Export/import.
+- Recovery reports.
+
+O. Cloud Synchronization
+
+- Device registry.
+- Account management.
+- Settings sync.
+- Secure device pairing.
+- Optional remote management.
+- Device authorization and revocation.
+
+## 7. SHARED PLATFORM ADAPTER CONTRACTS
+
+Implement strongly typed interfaces.
+
+Example:
+
+interface SystemAdapter {\
+getSystemMetrics(): Promise\<SystemMetrics>;\
+getProcesses(): Promise\<ProcessInfo[]>;\
+getInstalledApps(): Promise\<InstalledApp[]>;\
+scanStorage(): Promise\<StorageReport>;\
+scanCleaner(): Promise\<CleanupPreview>;\
+executeCleanup(\
+ids: string[],\
+approval: UserApproval\
+): Promise\<CleanupResult>;\
+getSecurityStatus(): Promise\<SecurityReport>;\
+}
+
+Implement individual native adapters:
+
+LinuxAdapter\
+WindowsAdapter\
+MacOSAdapter\
+AndroidAdapter\
+IOSAdapter
+
+Every capability must report its actual status:
+
+- Supported.
+- Partially supported.
+- Permission required.
+- Native bridge required.
+- Unsupported.
+- Temporarily unavailable.
+
+Never return fabricated system metrics or fake success responses.
+
+## 8. SECURITY REQUIREMENTS
+
+Security must be designed before destructive system operations.
+
+Mandatory rules:
+
+1. Read-only by default.
+2. Preview before deletion.
+3. Explicit user approval.
+4. Strict operation allowlists.
+5. Path canonicalization.
+6. Symbolic-link protection.
+7. Protection against filesystem race conditions.
+8. No arbitrary shell execution.
+9. No automatic privilege escalation.
+10. Least-privilege permissions.
+11. Secure API authentication.
+12. CSRF and origin protection.
+13. Rate limiting.
+14. Secure local device pairing.
+15. Encrypted sensitive data.
+16. Audit logs.
+17. Secure secret storage.
+18. AI must never directly execute operating system commands.
+
+Use native OS permission dialogs for privileged operations.
+
+The local control agent must not expose an unrestricted network API.
+
+Prefer direct Tauri command invocation for desktop operations. If a local service is required, bind it to loopback and use authenticated, short-lived requests.
+
+## 9. PERFORMANCE REQUIREMENTS
+
+The software must work efficiently on low-end hardware.
+
+Optimize for:
+
+- 4GB RAM systems where practical.
+- 8GB RAM systems.
+- 12GB RAM systems.
+- 16GB+ RAM systems.
+
+Requirements:
+
+- Low idle CPU usage.
+- Configurable polling.
+- Event-driven telemetry where possible.
+- Background task scheduling.
+- Cancellable scans.
+- Incremental file hashing.
+- Bounded memory consumption.
+- Lazy-loaded modules.
+- Efficient database queries.
+- No unnecessary background processes.
+
+Do not scan the complete filesystem every few seconds.
+
+Separate telemetry sampling, storage scanning and cleanup analysis.
+
+## 10. PROFESSIONAL UI/UX
+
+Design direction:
+
+Apple-inspired minimal interface with professional enterprise system management aesthetics.
+
+Requirements:
+
+- Consistent design tokens.
+- Light and dark modes.
+- Responsive desktop and mobile layouts.
+- Clear typography.
+- Consistent icon system.
+- Professional cards.
+- Accessible controls.
+- Keyboard navigation.
+- Clear permission dialogs.
+- Real-time status indicators.
+- Empty, loading, success and error states.
+
+The floating control hub must be visually distinctive.
+
+Do not overcrowd the dashboard.
+
+Use a consistent component library.
+
+## 11. TESTING AND QUALITY ASSURANCE
+
+Create automated tests for:
+
+- System adapter contracts.
+- Cleaner safety.
+- Path traversal.
+- Symbolic links.
+- Authorization.
+- Database persistence.
+- API validation.
+- AI output validation.
+- Device pairing.
+- FAB interactions.
+- Keyboard shortcuts.
+- Platform capability detection.
+
+Run:
+
+- TypeScript checks.
+- Production builds.
+- Unit tests.
+- Integration tests.
+- Security tests.
+- Performance tests.
+
+Create a platform test matrix.
+
+Never mark a feature complete just because the UI renders.
+
+## 12. IMPLEMENTATION PHASES
+
+PHASE 0 — Existing Project Audit
+
+- Inspect all source files.
+- Identify existing functionality.
+- Identify security issues.
+- Identify missing implementations.
+- Produce architecture report.
+- Preserve working features.
+
+PHASE 1 — Architecture Refactoring
+
+- Shared contracts.
+- Platform capability registry.
+- Permission engine.
+- Design system.
+- Database abstraction.
+- Native integration boundaries.
+
+PHASE 2 — Desktop Foundation
+
+- Tauri 2.
+- Rust system core.
+- Native floating control hub.
+- Linux adapter.
+- Windows adapter.
+- macOS adapter.
+
+PHASE 3 — Core System Modules
+
+- Dashboard.
+- Telemetry.
+- Process manager.
+- Cleaner.
+- Storage analyzer.
+- App manager.
+
+PHASE 4 — Advanced Modules
+
+- Security.
+- Network.
+- Hardware.
+- Developer toolkit.
+- Toolbox.
+- Automation.
+
+PHASE 5 — Android
+
+- Kotlin application.
+- Jetpack Compose interface.
+- Native device information.
+- Storage and application management.
+- Authorized ADB integration.
+- Device pairing.
+
+PHASE 6 — iOS
+
+- Native iOS companion.
+- Supported device information.
+- Files and backup integration.
+- AI assistant.
+- Cloud synchronization.
+
+PHASE 7 — AI Intelligence
+
+- Gemini integration.
+- Diagnostic engine.
+- Structured recommendations.
+- Safety policy.
+- Usage limits and cost controls.
+
+PHASE 8 — Cloud & Multi-device
+
+- Authentication.
+- Device registry.
+- Secure synchronization.
+- Remote support.
+- Authorization management.
+
+PHASE 9 — Production Release
+
+- Installer generation.
+- Code signing where available.
+- Auto-update.
+- Documentation.
+- CI/CD.
+- Final QA.
+
+## 13. IMPLEMENTATION WORKFLOW
+
+Work phase by phase.
+
+For each phase:
+
+1. Inspect existing implementation.
+2. Prepare a detailed task breakdown.
+3. Identify files to create, update and preserve.
+4. Implement actual functionality.
+5. Run type checks.
+6. Run tests.
+7. Run production build.
+8. Fix errors.
+9. Verify expected behavior.
+10. Update documentation.
+11. Update implementation checklist.
+12. Report completed and remaining work.
+
+Do not skip testing to save time.
+
+Do not silently remove existing functionality.
+
+Do not replace actual functionality with mock data.
+
+Do not generate fake platform support.
+
+Do not create placeholder buttons.
+
+Do not leave critical TODO items while reporting production readiness.
+
+## 14. REQUIRED DELIVERABLES
+
+Produce:
+
+1. Complete architecture documentation.
+2. Repository audit report.
+3. Updated project structure.
+4. Shared platform contracts.
+5. Desktop application.
+6. Native Android application.
+7. iOS implementation or clearly documented limitations.
+8. Cloud API.
+9. AI diagnostics.
+10. Security documentation.
+11. Automated tests.
+12. Build and release scripts.
+13. User documentation.
+14. Developer documentation.
+15. Platform compatibility matrix.
+16. Complete implementation checklist.
+
+## 15. FIRST ACTION
+
+Do not start implementing every module immediately.
+
+First complete PHASE 0.
+
+Inspect the entire existing GitHub project and provide:
+
+- Current architecture.
+- Existing features.
+- Verified working features.
+- Incomplete features.
+- Security problems.
+- Performance problems.
+- Cross-platform gaps.
+- File-by-file refactoring strategy.
+- Proposed target architecture.
+- Ordered implementation roadmap.
+
+Then proceed to PHASE 1 while preserving the existing product identity and working functionality.
+
+The ultimate objective is a secure, fast, lightweight, professional and genuinely cross-platform MindSparQ Universal Control System — not merely a dashboard prototype.
+
+## **11. कुन Phase पहिले पूरा गर्ने?**
+
+मेरो सिफारिसअनुसार implementation order:
+
+**Priority roadmap**
+
+Recommended
+
+**A**
+
+**Audit + Architecture**
+
+Repository, security, shared contracts
+
+पहिलो
+
+**B**
+
+**Linux Native Engine**
+
+तपाईंको वास्तविक Ubuntu PC मा testing
+
+दोस्रो
+
+**C**
+
+**Windows + macOS**
+
+Native adapters र installers
+
+तेस्रो
+
+**D**
+
+**Android Companion**
+
+Kotlin + Compose + authorized ADB
+
+चौथो
+
+**E**
+
+**AI + Cloud + Automation**
+
+Secure device sync र intelligent control
+
+पाँचौँ
+
+**F**
+
+**iOS + Production Release**
+
+Supported native capabilities र final QA
+
+अन्तिम
+
+### **12. अन्तिम सिफारिस**
+
+तीनवटा कुरा विशेष रूपमा ध्यान दिनुहोस्:
+
+1\. **Linux-first:** तपाईंको Ubuntu PC लाई पहिलो वास्तविक development र testing platform बनाउनुहोस्। Browser preview मात्रलाई native implementation नमान्नुहोस्।
+
+2\. **Native-first system control:** React ले interface सम्हालोस्, Rust/Kotlin ले OS control सम्हालोस् र Gemini ले intelligence सम्हालोस्।
+
+3\. **Security-first automation:** Cleaner, process manager, app uninstaller र remote control जस्ता सुविधाहरूमा प्रयोगकर्ताको नियन्त्रण सधैँ कायम रहोस्।
+
+Google AI Studio मा [Build Mode](https://aistudio.google.com/?utm_source=chatgpt.com) बाट GitHub project import गरेर काम सुरु गर्न सक्नुहुन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://ai.google.dev\&sz=32)
+
+ai.google.dev+1
+
+
+
+अझ उपयोगी आधिकारिक references:
+
+- [Google AI Studio Build Documentation](https://ai.google.dev/gemini-api/docs/aistudio-build-mode?authuser=467\&utm_source=chatgpt.com)
+- [Tauri 2 Security & Capabilities](https://v2.tauri.app/security/capabilities/?utm_source=chatgpt.com)
+- [Tauri Native Plugin Development](https://v2.tauri.app/develop/plugins/?utm_source=chatgpt.com)
+- [Tauri Auto Updater](https://v2.tauri.app/plugin/updater/?utm_source=chatgpt.com)
+
+**मेरो अन्तिम निर्णय:** यो project लाई अर्को सामान्य PC Cleaner बनाउने होइन। MindSparQ को आफ्नै universal device-control ecosystem बनाउनुहोस्। सही native architecture, सुरक्षित automation र वास्तविक platform testing भयो भने यो निकै प्रतिस्पर्धी product बन्न सक्छ।
+
+अर्को सबैभन्दा उपयुक्त काम भनेको Phase 0 को audit report लाई आधार बनाएर Phase 1 को exact file-by-file refactoring र implementation specification तयार गर्नु हो।
